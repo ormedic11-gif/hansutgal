@@ -280,7 +280,7 @@ tired:['요리할 힘이 없을 때','10분 안에 되는 메뉴만 골라 드�
 const M=[
 {id:'rice',n:'흰쌀죽',m:'아점저',t:30,g:'nau sore diar swal',x:'',i:[['쌀','1/2컵'],['물','5컵'],['소금','조금']],s:['쌀을 30분 불립니다.','물을 붓고 약한 불에서 저어 가며 25분 끓입니다.','미지근하게 식혀 소금 조금만.'],w:'냄새가 거의 없고 부드러워 속이 불편한 날의 기본입니다.',h:'한방 식사 원칙은 <b>따뜻하게·부드럽게·조금씩</b>입니다. 죽은 그 원칙에 가장 잘 맞는 음식입니다.'},
 {id:'pumpkin',n:'단호박죽',m:'아간',t:25,g:'app swal con sore',x:'diar',i:[['단호박','1/4통'],['찹쌀가루','2큰술'],['꿀','1작은술']],s:['단호박을 쪄서 껍질을 벗깁니다.','물 2컵과 함께 곱게 갈아 끓입니다.','찹쌀가루 물로 농도를 맞추고 미지근하게.'],w:'달고 부드러워 입맛 없을 때 넘기기 쉽습니다.'},
-{id:'abalone',n:'전복죽',m:'아점저',t:40,g:'app swal op',x:'',i:[['전복','2마리'],['쌀','1/2컵'],['참기름','1큰술']],s:['전복을 손질해 잘게 썹니다.','참기름에 전복과 불린 쌀을 볶습니다.','물 5컵을 붓고 완전히 익을 때까지 끓입니다.'],w:'단백질이 들어 있는 부드러운 죽입니다. 전복은 반드시 완전히 익힙니다.'},
+{id:'abalone',n:'전복죽',m:'아점저',t:40,g:'app swal op',x:'diar',i:[['전복','2마리'],['쌀','1/2컵'],['참기름','1큰술']],s:['전복을 손질해 잘게 썹니다.','참기름에 전복과 불린 쌀을 볶습니다.','물 5컵을 붓고 완전히 익을 때까지 끓입니다.'],w:'단백질이 들어 있는 부드러운 죽입니다. 전복은 반드시 완전히 익힙니다.'},
 {id:'egg',n:'부드러운 계란찜',m:'아점저',t:15,g:'sore swal app tired taste',x:'',i:[['계란','2개'],['물','1/2컵'],['새우젓 국물','조금']],s:['계란을 풀어 물과 섞어 체에 거릅니다.','중탕으로 약불 12분, 노른자까지 완전히 익힙니다.','미지근하게 식혀 드립니다.'],w:'한 숟갈에 단백질이 많고 씹을 필요가 거의 없습니다.'},
 {id:'tofu',n:'연두부 들기름 간장',m:'아점저간',t:5,g:'sore swal tired taste app',x:'',i:[['연두부','1팩'],['간장','1작은술'],['들기름','1작은술']],s:['연두부를 데워 그릇에 담습니다.','간장과 들기름을 아주 조금 뿌립니다.'],w:'5분이면 되는 단백질 반찬입니다. 고기가 쓰게 느껴질 때 대신하기 좋습니다.'},
 {id:'mu',n:'맑은 무국',m:'점저',t:25,g:'nau app op',x:'',i:[['무','1/4개'],['다시마','1장'],['국간장','조금']],s:['다시마로 국물을 냅니다.','무를 얇게 썰어 투명해질 때까지 끓입니다.','간은 약하게, 식혀서.'],w:'기름이 없어 냄새가 순하고 속이 편합니다.',h:'무는 예부터 맑은 국에 흔히 써 온 재료입니다.'},
@@ -318,7 +318,7 @@ function chips(el,list,arr,cls){$(el).innerHTML=list.map(([k,l])=>`<button class
 
 function score(d){
 if(d.id==='shake'&&!S.sym.some(k=>['app','tired'].includes(k)))return -99;
-if(S.wbc&&d.id==='yam')return -99;
+if(S.wbc&&(['yam','sorbet'].includes(d.id)||d.i.some(x=>x[0].includes('꿀'))))return -99;
 const g=d.g.split(' '),x=d.x.split(' ').filter(Boolean);let s=0;
 for(const k of S.sym){if(g.includes(k))s+=3;if(x.includes(k))s-=20}
 if(g.includes(S.stage))s+=2;
@@ -338,7 +338,7 @@ $('lowwbc').setAttribute('aria-pressed',S.wbc);
 const now119=S.red.some(k=>RED119.includes(k));
 $('alarm').innerHTML=S.red.length?`<div class="alarm" role="alert"><h3>${now119?'지금 바로 119에 전화하세요':'식사보다 연락이 먼저입니다'}</h3><p><b>${S.red.map(k=>RED.find(r=>r[0]===k)[1]).join(', ')}</b></p><p>${now119?'숨이 몹시 차거나 의식이 흐린 것은 기다리면 안 되는 증상입니다. 119에 먼저 전화하고, 치료받는 병원에도 알리세요.':'항암 치료 중에는 이런 증상이 빨리 나빠질 수 있습니다. <b>치료받는 병원(치료팀)에 지금 바로</b> 연락하세요. 연결이 안 되거나 숨이 차고 의식이 흐려지는 등 상태가 나빠지면 <b>119</b>에 전화하세요.'}</p>${callBtns()}</div>`:'';
 let tips=S.sym.length?`<details class="tips"><summary>오늘 상태에 맞는 먹는 요령 보기 (${Math.min(S.sym.length,3)})</summary>${S.sym.slice(0,3).map(k=>{const t=TIPS[k];return `<b>${t[0]}</b><ul>${t.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul>`}).join('')}</details>`:'';
-if(S.wbc)tips+=`<div class="tips"><b>백혈구가 낮을 때 음식 안전</b><ul><li>회·생굴·육회, 덜 익은 계란, 씻지 않은 생채소와 생과일 껍질은 피하세요.</li><li>모든 고기·생선·계란은 속까지 완전히 익혀서.</li><li>남은 음식은 바로 냉장, 하루 안에 다시 데워 드세요.</li></ul></div>`;
+if(S.wbc)tips+=`<div class="tips"><b>백혈구가 낮을 때 음식 안전</b><ul><li>회·생굴·육회, 덜 익은 계란, 씻지 않은 생채소와 생과일 껍질, 생꿀(살균하지 않은 꿀)은 피하세요.</li><li>요리 전 손을 20초 씻고, 날고기용 도마·칼은 따로 쓰세요.</li><li>모든 고기·생선·계란은 속까지 완전히 익혀서.</li><li>남은 음식은 2시간 안에 냉장하고, 다시 데울 때는 속까지 펄펄 끓을 만큼(74℃ 이상) 한 번만 데워 드세요.</li><li>그래서 오늘 메뉴에서 꿀이 들어간 음식, 생과일 셔벗, 생 마 음료는 빼 두었습니다.</li></ul></div>`;
 $('tips').innerHTML=tips;
 $('toMeals').hidden=!!S.red.length||S.sym.includes('swal');
 if(S.red.length){$('meals').innerHTML='<div class="card"><b>지금은 연락이 먼저입니다.</b><p style="margin:4px 0 0">치료팀과 통화한 뒤 위의 응급 증상 선택을 풀면 메뉴가 다시 보입니다.</p></div>';return}
@@ -379,7 +379,7 @@ function alertWhy(){
 const w=[];const a0=dayAvg(dayKey(0)),a1=dayAvg(dayKey(1)),a2=dayAvg(dayKey(2));
 if((lowDay(dayKey(0))&&lowDay(dayKey(1)))||(lowDay(dayKey(1))&&lowDay(dayKey(2))))w.push('이틀 연속, 기록한 끼니 기준으로 평균 절반도 못 드셨습니다.');
 const ws=[];for(let o=0;o<7;o++){const r=S.log[dayKey(o)];if(r&&r.wt)ws.push(+r.wt)}
-if(ws.length>=2){const now=ws[0],mx=Math.max(...ws);if(mx-now>=2||(mx-now)/mx>=0.03)w.push('일주일 사이 체중이 '+(mx-now).toFixed(1)+'kg 줄었습니다.')}
+if(ws.length>=2){const now=ws[0],mx=Math.max(...ws);if(mx-now>=2||(mx-now)/mx>=0.02)w.push('일주일 사이 체중이 '+(mx-now).toFixed(1)+'kg 줄었습니다.')}
 return w}
 
 function renderAsk(){
