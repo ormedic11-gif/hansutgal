@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#c2410c">
+<meta name="theme-color" content="#5f7f6a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="한 숟갈">
@@ -11,115 +11,103 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>한 숟갈 — 항암 중 식사 도우미</title>
-<meta name="claude:search" content="항암 치료 중인 환자와 보호자가 오늘 몸 상태를 누르면 오늘 먹기 쉬운 메뉴와 조리법을 보여 주는 휴대폰 앱 시제품입니다. 보호자용 장보기 목록, 끼니별 먹은 양 기록, 못 먹는 날이 이어질 때 상담 안내가 있습니다. 감 빛 머리띠와 큰 버튼의 식단 도우미 화면입니다.">
+<title>한 숟갈 — 회복 식사 관리</title>
+<meta name="claude:search" content="항암 치료 중인 환자와 보호자가 오늘 몸 상태를 누르면 오늘 먹기 쉬운 메뉴와 조리법을 보여 주는 휴대폰 앱 시제품입니다. 보호자용 장보기 목록, 끼니별 먹은 양 기록, 못 먹는 날이 이어질 때 상담 안내가 있습니다. 세이지 그린과 미색 카드 중심의 차분한 회복 식사 관리 화면입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#1b1310);--ink:light-dark(#2a1a12,#f6ece6);--soft:light-dark(#6b5448,#c9b3a7);
---main:#c2410c;--mainTxt:light-dark(#c2410c,#f08a5d);--mainInk:#fff;--sup:light-dark(#3b2418,#2a1c15);--sel:light-dark(#3b2418,#c2410c);--btnLine:light-dark(#3b2418,#c9b3a7);--card:light-dark(#fff6f1,#2a1d17);--line:light-dark(#f0dcd1,#7a5a4a);
---acc:light-dark(#1f7a4c,#5fc48f);--red:#c4161c;--redbg:light-dark(#fde8e8,#3a1213)}
+--bg:light-dark(#fbfaf7,#151817);--surface:light-dark(#ffffff,#1f2422);--card:light-dark(#ffffff,#1f2422);--ink:light-dark(#1f2933,#f3f0ea);--soft:light-dark(#69736d,#aeb8b1);
+--muted:light-dark(#8b928d,#909b94);--line:light-dark(#e7e1d8,#35413b);--line-strong:light-dark(#d9d1c5,#4c5a53);
+--main:#5f7f6a;--mainTxt:light-dark(#496d57,#95c7a6);--mainInk:#ffffff;--accent:#5f7f6a;--accentSoft:light-dark(#eef4ef,#203128);
+--sup:light-dark(#ffffff,#1f2422);--sel:light-dark(#5f7f6a,#79a88b);--btnLine:light-dark(#cfd9d2,#4c5a53);
+--red:#b42318;--redSoft:light-dark(#fff4f2,#321b18);--warning:#c88745;--shadow:0 10px 30px rgba(31,41,51,.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px;word-break:keep-all;overflow-wrap:anywhere}
-h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Noto Sans KR",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:86px;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.01em}
+h1,h2,h3{font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:700;line-height:1.25;margin:0;letter-spacing:-.03em}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.wrap{max-width:720px;margin:0 auto;padding:0 16px}
-header{background:var(--main);color:var(--mainInk)}
-header .wrap{display:flex;align-items:center;gap:12px;padding-block:10px 12px}
-header h1{font-size:clamp(28px,7vw,40px)}
-header p{margin:0;font-size:15px}
-header svg{flex:none;width:52px;height:52px}
-.note{font-size:13px;color:var(--soft)}
-section{padding:20px 0 6px}
-section>h2{font-size:26px;margin-bottom:10px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);color:var(--ink)}
+header .wrap{display:flex;align-items:center;gap:10px;padding-block:12px}
+header svg{display:none}
+header h1{font-size:21px;font-weight:800;letter-spacing:-.04em}
+header p{margin:1px 0 0;font-size:13px;line-height:1.35;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+section{padding:18px 0 4px}
+section>h2{font-size:22px;margin-bottom:8px;color:var(--ink)}
+.hero{padding-top:18px}.heroCard{background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--accentSoft) 68%,var(--surface)));border:1px solid var(--line);border-radius:24px;padding:20px 18px;box-shadow:var(--shadow)}
+.heroCard .eyebrow{font-size:13px;color:var(--mainTxt);font-weight:700;margin:0 0 6px}.heroCard h2{font-size:25px}.heroCard p{margin:8px 0 0;color:var(--soft);font-size:15px;line-height:1.6}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:8px 14px;border-radius:22px;border:2px solid var(--line);background:var(--bg);font-size:16px}
-.chip[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff;font-weight:700}
-.chip.warn[aria-pressed=true]{background:var(--red);border-color:var(--red)}
-.alarm{background:var(--redbg);border:2px solid var(--red);padding:14px 16px;border-radius:12px;margin:12px 0}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:15px;color:var(--ink);box-shadow:0 1px 0 rgba(31,41,51,.03)}
+.chip[aria-pressed=true]{background:var(--accentSoft);border-color:var(--accent);color:var(--mainTxt);font-weight:700}
+.chip.warn{background:transparent;border-color:var(--line);color:var(--soft)}
+.chip.warn[aria-pressed=true]{background:var(--redSoft);border-color:var(--red);color:var(--red);font-weight:700}
+.alarm{background:var(--redSoft);border:1px solid color-mix(in srgb,var(--red) 45%,var(--line));padding:14px 16px;border-radius:18px;margin:12px 0;color:var(--ink)}
 .alarm .row,.calls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
 a.btn.red{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
-.alarm h3{color:var(--red);font-size:22px;margin-bottom:6px}
-.alarm p{margin:4px 0}
-.tips{background:var(--card);border-radius:12px;padding:12px 16px;margin:12px 0}
-.tips ul{margin:6px 0 0;padding-inline-start:20px}
-.tips b{color:var(--acc)}
-.meals{display:grid;gap:12px}
-.meal{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
-.meal .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.meal .slot{font-size:15px;font-weight:700;color:var(--mainTxt)}
-.meal h3{font-size:24px;margin:2px 0 4px}
-.meal .why{font-size:15px;color:var(--soft);margin:0}
-.meal .han{font-size:15px;margin:8px 0 0;padding:8px 10px;border-radius:8px;background:light-dark(#eaf5ee,#16291f);color:var(--ink)}
-.meal .han b{color:var(--acc)}
-.meal .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--btnLine);background:var(--bg);font-weight:500}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.btn.pri{background:var(--sel);border-color:var(--sel);color:#fff}
-.btn.acc{border-color:var(--acc);color:var(--acc)}
-.btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
-details.how{margin-top:10px}
-details.how summary{cursor:pointer;font-weight:700;min-height:32px}
-details.how ol{margin:6px 0;padding-inline-start:22px}
-.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:var(--card);color:var(--soft);margin-inline-end:4px}
-nav.tabs{position:fixed;inset:auto 0 0 0;background:var(--sup);border-top:2px solid light-dark(transparent,#7a5a4a);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:5;padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs a{color:#f3e2d8;text-decoration:none;text-align:center;padding:10px 4px 12px;font-size:15px;min-height:60px;display:flex;flex-direction:column;justify-content:center}
-nav.tabs a[aria-current=page]{background:var(--main);color:#fff;font-weight:700}
-nav.tabs svg{width:22px;height:22px;margin:0 auto 2px;display:block}
-.view{display:none}.view.show{display:block}
-.shop{list-style:none;padding:0;margin:0}
-.shop li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
-.shop input{width:24px;height:24px;accent-color:var(--acc)}
-.shop li.done span{text-decoration:line-through;color:var(--soft)}
-.shop small{color:var(--soft);margin-inline-start:auto;text-align:end}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.eat{display:grid;gap:10px}
-.eat .r{display:grid;grid-template-columns:4em minmax(0,1fr);align-items:center;gap:8px}
-.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.seg button{min-height:44px;border:2px solid var(--line);background:var(--bg);border-radius:8px;font-size:15px;padding:0}
-.seg button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
-.bars{display:grid;gap:6px;margin-top:8px}
-.bars .b{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14px}
-.bars .t{height:18px;background:var(--card);border-radius:9px;overflow:hidden}
-.bars .t i{display:block;height:100%;background:var(--main);border-radius:9px}
-.bars .t i.low{background:var(--red)}
-label.f{display:block;font-weight:500;margin:10px 0 4px}
-input[type=number],input[type=text],input[type=tel],select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg)}
-.call{background:var(--sup);color:#fff;border-radius:14px;padding:16px;margin:12px 0;border:2px solid light-dark(transparent,#7a5a4a)}
-.call h3{font-size:24px}
-.call .num{font-size:22px;font-weight:700;letter-spacing:.5px}
-.call a{color:#fff}
-.card{background:var(--card);border-radius:12px;padding:14px 16px;margin:10px 0}
-pre.sum{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px;font:14px/1.6 "Noto Sans KR",sans-serif}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
-.toast.show{opacity:1}
-footer{padding:20px 0 8px;font-size:13px;color:var(--soft)}
-.install{display:none;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0 0}
-.install.show{display:block}
-body:not([data-v=today]) .install{display:none!important}
-.jump{width:100%;margin-top:12px}
-.err{color:var(--red);font-size:15px;margin:4px 0 0;min-height:0}
-input[aria-invalid=true]{border-color:var(--red)}
-details.tips summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:44px;display:flex;align-items:center}
-.install h2{font-size:22px;margin-bottom:4px}
-.install p{margin:4px 0}
-.install .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.install ol{margin:6px 0 0;padding-inline-start:22px}
+.alarm h3{color:var(--red);font-size:19px;margin-bottom:6px}.alarm p{margin:4px 0;font-size:15px}
+.tips{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:13px 15px;margin:12px 0}.tips ul{margin:6px 0 0;padding-inline-start:20px}.tips b{color:var(--mainTxt)}
+.meals{display:grid;gap:12px}.meal{border:1px solid var(--line);border-radius:22px;padding:17px 16px;background:var(--surface);box-shadow:var(--shadow)}
+.meal .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.meal .slot{font-size:14px;font-weight:800;color:var(--mainTxt)}
+.meal h3{font-size:22px;margin:5px 0 4px}.meal .why{font-size:15px;color:var(--soft);margin:0}.meal .han{font-size:14px;margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--accentSoft);color:var(--ink)}.meal .han b{color:var(--mainTxt)}.meal .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{min-height:44px;padding:8px 15px;border-radius:12px;border:1px solid var(--btnLine);background:var(--surface);font-weight:600;color:var(--ink)}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}.btn.acc{border-color:var(--accent);color:var(--mainTxt);background:transparent}.btn.on{background:var(--accentSoft);border-color:var(--accent);color:var(--mainTxt)}
+details.how{margin-top:10px}details.how summary{cursor:pointer;font-weight:700;min-height:34px;color:var(--mainTxt)}details.how ol{margin:6px 0;padding-inline-start:22px}.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--accentSoft);color:var(--mainTxt);margin-inline-end:4px}
+nav.tabs{position:fixed;inset:auto 0 0 0;background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:7;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{color:var(--soft);text-decoration:none;text-align:center;padding:9px 4px 11px;font-size:13px;min-height:60px;display:flex;flex-direction:column;justify-content:center;border-radius:14px;margin:6px 4px}nav.tabs a[aria-current=page]{background:var(--accentSoft);color:var(--mainTxt);font-weight:800}nav.tabs svg{width:21px;height:21px;margin:0 auto 2px;display:block}
+.view{display:none}.view.show{display:block}.shop{list-style:none;padding:0;margin:0}.shop li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}.shop input{width:24px;height:24px;accent-color:var(--accent)}.shop li.done span{text-decoration:line-through;color:var(--soft)}.shop small{color:var(--soft);margin-inline-start:auto;text-align:end}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.eat{display:grid;gap:10px}.eat .r{display:grid;grid-template-columns:4em minmax(0,1fr);align-items:center;gap:8px}.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.seg button{min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:10px;font-size:14px;padding:0}.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.bars{display:grid;gap:6px;margin-top:8px}.bars .b{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14px}.bars .t{height:18px;background:var(--surface);border-radius:9px;overflow:hidden;border:1px solid var(--line)}.bars .t i{display:block;height:100%;background:var(--accent);border-radius:9px}.bars .t i.low{background:var(--red)}
+label.f{display:block;font-weight:700;margin:10px 0 5px}input[type=number],input[type=text],input[type=tel],select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface)}
+.call{background:var(--ink);color:var(--bg);border-radius:20px;padding:16px;margin:12px 0;border:0}.call h3{font-size:22px}.call .num{font-size:22px;font-weight:700;letter-spacing:.5px}.call a{color:var(--bg)}.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:10px 0}pre.sum{white-space:pre-wrap;background:var(--surface);border:1px dashed var(--line-strong);border-radius:14px;padding:10px;font:14px/1.6 "Noto Sans KR",sans-serif}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}footer{padding:20px 0 8px;font-size:13px;color:var(--soft)}
+.install{display:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:12px 0 0}.install.show{display:block}body:not([data-v=today]) .install{display:none!important}.jump{width:100%;margin-top:12px}.err{color:var(--red);font-size:15px;margin:4px 0 0;min-height:0}input[aria-invalid=true]{border-color:var(--red)}details.tips summary{cursor:pointer;font-weight:700;color:var(--mainTxt);min-height:44px;display:flex;align-items:center}.install h2{font-size:18px;margin-bottom:4px}.install p{margin:4px 0;font-size:14px;color:var(--soft)}.install .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.install ol{margin:6px 0 0;padding-inline-start:22px;font-size:14px;color:var(--soft)}
+@media(max-width:420px){.wrap{padding:0 14px}.heroCard{padding:18px 16px;border-radius:22px}.heroCard h2{font-size:23px}section{padding-top:16px}.meal{padding:16px 15px}.meal h3{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M40 10c-6 8 6 12 0 20M52 8c-6 8 6 12 0 20M64 10c-6 8 6 12 0 20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/><path d="M12 46h76c0 22-17 38-38 38S12 68 12 46z" fill="#fff"/><path d="M12 46h76" stroke="#3b2418" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="46" rx="34" ry="5" fill="#f6d9c6"/><path d="M34 90h32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
-<div><h1>한 숟갈</h1><p>오늘 몸 상태에 맞춰, 먹을 수 있는 것부터 한 숟갈씩</p></div>
+<div><h1>한 숟갈</h1><p>오늘 먹을 수 있는 것부터 천천히</p></div>
 </div></header>
 
 <main class="wrap">
+
+<!-- 오늘 -->
+<div class="view" id="v-today">
+<section class="hero">
+<div class="heroCard">
+<p class="eyebrow">오늘의 회복 식사</p>
+<h2>지금 몸 상태에 맞춰<br>먹기 쉬운 메뉴를 고릅니다</h2>
+<p>불편한 증상을 먼저 고르면 오늘 먹기 쉬운 메뉴와 보호자 장보기 목록을 정리해 드립니다.</p>
+</div>
+</section>
+<section>
+<h2>오늘 컨디션은 어떠세요?</h2>
+<p class="note">해당하는 것을 모두 누르세요. 없으면 그냥 두세요.</p>
+<div class="chips" id="symptoms"></div>
+<label class="f" for="stage">치료 단계</label>
+<select id="stage"></select>
+<div class="chips" style="margin-top:10px"><button class="chip" id="lowwbc" aria-pressed="false">백혈구 수치가 낮다고 들었어요</button></div>
+<div id="tips"></div>
+<button class="btn pri jump" id="toMeals">오늘 메뉴 보기 ↓</button>
+</section>
+<section>
+<h2>오늘 추천 메뉴</h2>
+<p class="note">마음에 안 들면 ‘다른 메뉴’를 누르세요. ‘장보기에 담기’를 누르면 재료가 보호자 탭에 모입니다.</p>
+<div class="meals" id="meals"></div>
+</section>
+<section>
+<h2>응급 증상이 있나요?</h2>
+<p class="note">하나라도 있으면 식사보다 먼저 연락하세요. 숨이 몹시 차거나 의식이 흐리면 망설이지 말고 119.</p>
+<div class="calls" style="margin:0 0 10px"><a class="btn red" href="tel:119">119 전화</a></div>
+<div class="chips" id="redflags"></div>
+<div id="alarm"></div>
+</section>
 
 <div class="install" id="install" aria-labelledby="installH">
 <h2 id="installH">휴대폰에 앱으로 설치하기</h2>
@@ -127,32 +115,6 @@ details.tips summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:
 <div id="installHow"></div>
 <div class="row"><button class="btn pri" id="installBtn" hidden>홈 화면에 설치</button><button class="btn" id="installClose">다음에 하기</button></div>
 </div>
-
-<!-- 오늘 -->
-<div class="view" id="v-today">
-<section>
-<h2>지금 이런 게 있나요?</h2>
-<p class="note" style="font-size:15px">하나라도 있으면 식사보다 먼저 연락하세요. 숨이 몹시 차거나 의식이 흐리면 망설이지 말고 119.</p>
-<div class="calls" style="margin:0 0 10px"><a class="btn red" href="tel:119">119 전화</a></div>
-<div class="chips" id="redflags"></div>
-<div id="alarm"></div>
-</section>
-<section>
-<h2>오늘 몸 상태</h2>
-<p class="note">해당하는 것을 모두 누르세요. 없으면 그냥 두세요.</p>
-<div class="chips" id="symptoms"></div>
-<label class="f" for="stage">치료 단계</label>
-<select id="stage"></select>
-<p class="note" style="font-size:15px;margin:6px 0 0">치료팀이 정해 준 식사 제한(예: 방사성요오드 치료 전 저요오드식, 위·장 수술 뒤 단계별 식사)이 있으면 그것을 먼저 따르세요.</p>
-<div class="chips" style="margin-top:10px"><button class="chip" id="lowwbc" aria-pressed="false">백혈구 수치가 낮다고 들었어요</button></div>
-<div id="tips"></div>
-<button class="btn pri jump" id="toMeals">오늘 메뉴 보기 ↓</button>
-</section>
-<section>
-<h2>오늘 메뉴</h2>
-<p class="note">마음에 안 들면 ‘다른 메뉴’를 누르세요. ‘장보기에 담기’를 누르면 재료가 보호자 탭에 모입니다.</p>
-<div class="meals" id="meals"></div>
-</section>
 </div>
 
 <!-- 보호자 -->
@@ -244,7 +206,7 @@ details.tips summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:
 </div>
 
 <footer>
-한 숟갈은 의료기기가 아니며 진단·치료를 대신하지 않습니다. 메뉴는 항암 중 식사에 관한 일반적인 안내입니다. 당뇨·신장 질환이 있거나, 담당 의료진이 정한 식사 제한(예: 와파린 복용 중 채소 양, 일부 항암제와 자몽, 방사성요오드 치료 전 저요오드식)이 있으면 그 지시를 먼저 따르세요. 건강기능식품·한약·민간요법·고농축 즙은 치료 약과 부딪칠 수 있으니, 드시기 전에 치료팀에 꼭 물어보세요. 한방 설명은 식재료를 전통적으로 써 온 방식을 소개한 것으로 치료 효과를 뜻하지 않습니다.<br>시제품 · 2026-12 · 감수 원장:
+한 숟갈은 의료기기가 아니며 진단·치료를 대신하지 않습니다. 메뉴는 항암 중 식사에 관한 일반적인 안내입니다. 당뇨·신장 질환이 있거나, 담당 의료진이 정한 식사 제한(예: 와파린 복용 중 채소 양, 일부 항암제와 자몽)이 있으면 그 지시를 먼저 따르세요. 한방 설명은 식재료를 전통적으로 써 온 방식을 소개한 것으로 치료 효과를 뜻하지 않습니다.<br>시제품 · 2026-12 · 감수 원장:
 </footer>
 </main>
 
@@ -270,7 +232,7 @@ const STAGE=[['chemo','항암 주사 맞은 뒤 1주'],['rest','항암 쉬는 �
 const TIPS={
 nau:['메스꺼울 때','차갑거나 실온인 음식이 냄새가 적어 편합니다.','국물과 밥을 따로, 식사 중 물은 조금만, 30분 뒤에 마시세요.','일어나자마자 누룽지·크래커처럼 마른 음식을 조금 드세요.'],
 app:['입맛이 없을 때','배고플 때를 기다리지 말고 2~3시간마다 조금씩 드세요.','한 입에 영양이 많은 것(계란·두부·죽에 참기름)을 먼저.','드시고 싶은 음식이 떠오르면 그게 오늘의 정답입니다.'],
-sore:['입안이 헐었을 때','맵고 짜고 신 것, 뜨거운 것, 바삭한 것은 피하세요.','미지근하게 식혀 부드럽게 갈거나 으깨서 드세요.','빨대를 쓰면 상처에 덜 닿습니다.','식사 뒤와 자기 전에 부드러운 칫솔로 닦고, 소금물이나 베이킹소다 물(물 1컵에 1/4작은술)로 헹구세요. 알코올이 든 가글은 피하세요.','입이 마르면 물을 한 모금씩 자주, 음식은 국물이나 소스로 촉촉하게.','입안에 흰 반점이 생기거나 아파서 드시기 힘들면 치료받는 병원에 알리세요.'],
+sore:['입안이 헐었을 때','맵고 짜고 신 것, 뜨거운 것, 바삭한 것은 피하세요.','미지근하게 식혀 부드럽게 갈거나 으깨서 드세요.','빨대를 쓰면 상처에 덜 닿습니다.'],
 diar:['설사할 때','물을 조금씩 자주, 하루 8컵 이상 드세요.','기름진 것·우유·생채소·잡곡은 잠시 쉬세요.','흰죽·바나나·감자처럼 부드럽고 담백한 것을.'],
 con:['변비일 때','물을 충분히, 따뜻한 물을 아침에 한 컵.','고구마·오트밀·익힌 채소처럼 섬유가 있는 것을 조금씩 늘리세요.','기운이 되면 가볍게 걷기를 함께 하세요.'],
 taste:['맛이 이상할 때','쇠맛이 나면 쇠 수저 대신 나무·플라스틱 수저를 써 보세요.','고기가 쓰게 느껴지면 생선·두부·계란으로 바꾸세요.','입안이 괜찮다면 유자·레몬처럼 상큼한 맛이 도움이 됩니다.'],
@@ -281,12 +243,12 @@ tired:['요리할 힘이 없을 때','10분 안에 되는 메뉴만 골라 드�
 const M=[
 {id:'rice',n:'흰쌀죽',m:'아점저',t:30,g:'nau sore diar swal',x:'',i:[['쌀','1/2컵'],['물','5컵'],['소금','조금']],s:['쌀을 30분 불립니다.','물을 붓고 약한 불에서 저어 가며 25분 끓입니다.','미지근하게 식혀 소금 조금만.'],w:'냄새가 거의 없고 부드러워 속이 불편한 날의 기본입니다.',h:'한방 식사 원칙은 <b>따뜻하게·부드럽게·조금씩</b>입니다. 죽은 그 원칙에 가장 잘 맞는 음식입니다.'},
 {id:'pumpkin',n:'단호박죽',m:'아간',t:25,g:'app swal con sore',x:'diar',i:[['단호박','1/4통'],['찹쌀가루','2큰술'],['꿀','1작은술']],s:['단호박을 쪄서 껍질을 벗깁니다.','물 2컵과 함께 곱게 갈아 끓입니다.','찹쌀가루 물로 농도를 맞추고 미지근하게.'],w:'달고 부드러워 입맛 없을 때 넘기기 쉽습니다.'},
-{id:'abalone',n:'전복죽',m:'아점저',t:40,g:'app swal op',x:'diar',i:[['전복','2마리'],['쌀','1/2컵'],['참기름','1큰술']],s:['전복을 손질해 잘게 썹니다.','참기름에 전복과 불린 쌀을 볶습니다.','물 5컵을 붓고 완전히 익을 때까지 끓입니다.'],w:'단백질이 들어 있는 부드러운 죽입니다. 전복은 반드시 완전히 익힙니다.'},
+{id:'abalone',n:'전복죽',m:'아점저',t:40,g:'app swal op',x:'',i:[['전복','2마리'],['쌀','1/2컵'],['참기름','1큰술']],s:['전복을 손질해 잘게 썹니다.','참기름에 전복과 불린 쌀을 볶습니다.','물 5컵을 붓고 완전히 익을 때까지 끓입니다.'],w:'단백질이 들어 있는 부드러운 죽입니다. 전복은 반드시 완전히 익힙니다.'},
 {id:'egg',n:'부드러운 계란찜',m:'아점저',t:15,g:'sore swal app tired taste',x:'',i:[['계란','2개'],['물','1/2컵'],['새우젓 국물','조금']],s:['계란을 풀어 물과 섞어 체에 거릅니다.','중탕으로 약불 12분, 노른자까지 완전히 익힙니다.','미지근하게 식혀 드립니다.'],w:'한 숟갈에 단백질이 많고 씹을 필요가 거의 없습니다.'},
 {id:'tofu',n:'연두부 들기름 간장',m:'아점저간',t:5,g:'sore swal tired taste app',x:'',i:[['연두부','1팩'],['간장','1작은술'],['들기름','1작은술']],s:['연두부를 데워 그릇에 담습니다.','간장과 들기름을 아주 조금 뿌립니다.'],w:'5분이면 되는 단백질 반찬입니다. 고기가 쓰게 느껴질 때 대신하기 좋습니다.'},
 {id:'mu',n:'맑은 무국',m:'점저',t:25,g:'nau app op',x:'',i:[['무','1/4개'],['다시마','1장'],['국간장','조금']],s:['다시마로 국물을 냅니다.','무를 얇게 썰어 투명해질 때까지 끓입니다.','간은 약하게, 식혀서.'],w:'기름이 없어 냄새가 순하고 속이 편합니다.',h:'무는 예부터 맑은 국에 흔히 써 온 재료입니다.'},
 {id:'nurungji',n:'누룽지탕',m:'아간',t:10,g:'nau tired diar',x:'',i:[['누룽지','1줌'],['물','3컵']],s:['물에 누룽지를 넣고 10분 끓입니다.','한 김 식혀 조금씩 드십니다.'],w:'구수하고 마른 맛이라 아침 메스꺼움에 먼저 드시기 좋습니다.'},
-{id:'ginger',n:'연한 생강차',m:'간',t:10,g:'nau',x:'sore',i:[['생강','엄지 한 마디'],['꿀','1작은술']],s:['생강을 얇게 저며 물 2컵에 10분 끓입니다.','연하게 우려 꿀을 조금.','따뜻하게 또는 식혀서 조금씩.'],w:'메스꺼울 때 흔히 쓰는 차입니다. 생강이 들어 있어, 혈소판이 낮거나 혈액을 묽게 하는 약을 드시면 의료진에게 먼저 물어보세요.',h:'생강은 한방에서 속을 따뜻하게 하는 재료로 써 왔습니다.'},
+{id:'ginger',n:'연한 생강차',m:'간',t:10,g:'nau',x:'sore',i:[['생강','엄지 한 마디'],['꿀','1작은술']],s:['생강을 얇게 저며 물 2컵에 10분 끓입니다.','연하게 우려 꿀을 조금.','따뜻하게 또는 식혀서 조금씩.'],w:'메스꺼울 때 흔히 쓰는 차입니다. 혈소판이 낮거나 혈액을 묽게 하는 약을 드시면 의료진에게 먼저 물어보세요.',h:'생강은 한방에서 속을 따뜻하게 하는 재료로 써 왔습니다.'},
 {id:'pear',n:'배숙 (찐 배)',m:'간',t:30,g:'sore swal app',x:'diar',i:[['배','1개'],['대추','3알'],['꿀','1작은술']],s:['배 윗부분을 잘라 속을 파냅니다.','대추와 꿀을 넣고 뚜껑을 덮어 25분 찝니다.','미지근하게 식혀 숟가락으로 떠 드십니다.'],w:'부드럽고 달아 입안이 헐었을 때도 넘기기 쉽습니다.',h:'배숙은 예부터 목이 칼칼할 때 집에서 쪄 먹던 음식입니다.'},
 {id:'yam',n:'마 우유 갈아 마시기',m:'아간',t:5,g:'app swal tired',x:'diar',i:[['마','손가락 길이'],['우유','1컵']],s:['마 껍질을 벗겨 썹니다.','우유와 함께 곱게 갑니다.','바로 드십니다.'],w:'요리 없이 갈기만 하면 되는 한 잔입니다. 설사 중에는 우유를 쉬세요.',h:'마는 한방에서 산약이라 부르며 밥상과 약재 양쪽에 써 온 재료입니다.'},
 {id:'banana',n:'바나나 으깬 것',m:'간아',t:2,g:'diar sore swal tired',x:'',i:[['잘 익은 바나나','1개']],s:['껍질을 벗겨 포크로 으깹니다.'],w:'설사할 때 부드럽고 담백하게 드실 수 있는 과일입니다.'},
@@ -300,7 +262,7 @@ const M=[
 {id:'sorbet',n:'얼린 배·수박 셔벗',m:'간',t:5,g:'nau sore app',x:'diar',i:[['배나 수박','한 그릇'],['얼음틀','1개']],s:['과일을 갈아 얼음틀에 얼립니다.','한 조각씩 입에 물고 녹여 드십니다.'],w:'차가워서 냄새가 없고 입안을 시원하게 합니다.'},
 {id:'shake',n:'영양 음료 한 팩',m:'간아',t:1,g:'app swal tired',x:'',i:[['환자용 영양 음료','1팩']],s:['차게 해서 빨대로 조금씩 나눠 드십니다.'],w:'한 끼를 못 드신 날 열량과 단백질을 채우는 방법입니다. 어떤 제품이 맞는지는 영양 상담 때 물어보세요.'},
 {id:'jang',n:'두부 된장국 (순하게)',m:'점저',t:20,g:'app after taste',x:'sore',i:[['두부','1/2모'],['된장','1큰술'],['애호박','조금']],s:['멸치·다시마 국물에 된장을 연하게 풉니다.','두부와 애호박을 넣고 10분.'],w:'익숙한 집 맛이 입맛을 돌아오게 할 때가 많습니다.'},
-{id:'jujube',n:'대추 생강 미음',m:'아간',t:40,g:'app tired rest',x:'sore',i:[['대추','10알'],['쌀','1/3컵'],['생강','조금']],s:['대추를 물에 푹 끓여 씨를 빼고 거릅니다.','그 물에 불린 쌀을 갈아 넣고 미음으로 끓입니다.'],w:'은은하게 달아 기운 없을 때 넘기기 쉽습니다. 생강이 들어 있어, 혈소판이 낮거나 혈액을 묽게 하는 약을 드시면 의료진에게 먼저 물어보세요.',h:'대추와 생강은 한방 밥상에서 함께 써 온 짝입니다.'}
+{id:'jujube',n:'대추 생강 미음',m:'아간',t:40,g:'app tired rest',x:'sore',i:[['대추','10알'],['쌀','1/3컵'],['생강','조금']],s:['대추를 물에 푹 끓여 씨를 빼고 거릅니다.','그 물에 불린 쌀을 갈아 넣고 미음으로 끓입니다.'],w:'은은하게 달아 기운 없을 때 넘기기 쉽습니다.',h:'대추와 생강은 한방 밥상에서 함께 써 온 짝입니다.'}
 ];
 const SLOT=[['아','아침'],['점','점심'],['저','저녁'],['간','간식']];
 
@@ -319,7 +281,7 @@ function chips(el,list,arr,cls){$(el).innerHTML=list.map(([k,l])=>`<button class
 
 function score(d){
 if(d.id==='shake'&&!S.sym.some(k=>['app','tired'].includes(k)))return -99;
-if(S.wbc&&(['yam','sorbet'].includes(d.id)||d.i.some(x=>x[0].includes('꿀'))))return -99;
+if(S.wbc&&d.id==='yam')return -99;
 const g=d.g.split(' '),x=d.x.split(' ').filter(Boolean);let s=0;
 for(const k of S.sym){if(g.includes(k))s+=3;if(x.includes(k))s-=20}
 if(g.includes(S.stage))s+=2;
@@ -339,7 +301,7 @@ $('lowwbc').setAttribute('aria-pressed',S.wbc);
 const now119=S.red.some(k=>RED119.includes(k));
 $('alarm').innerHTML=S.red.length?`<div class="alarm" role="alert"><h3>${now119?'지금 바로 119에 전화하세요':'식사보다 연락이 먼저입니다'}</h3><p><b>${S.red.map(k=>RED.find(r=>r[0]===k)[1]).join(', ')}</b></p><p>${now119?'숨이 몹시 차거나 의식이 흐린 것은 기다리면 안 되는 증상입니다. 119에 먼저 전화하고, 치료받는 병원에도 알리세요.':'항암 치료 중에는 이런 증상이 빨리 나빠질 수 있습니다. <b>치료받는 병원(치료팀)에 지금 바로</b> 연락하세요. 연결이 안 되거나 숨이 차고 의식이 흐려지는 등 상태가 나빠지면 <b>119</b>에 전화하세요.'}</p>${callBtns()}</div>`:'';
 let tips=S.sym.length?`<details class="tips"><summary>오늘 상태에 맞는 먹는 요령 보기 (${Math.min(S.sym.length,3)})</summary>${S.sym.slice(0,3).map(k=>{const t=TIPS[k];return `<b>${t[0]}</b><ul>${t.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul>`}).join('')}</details>`:'';
-if(S.wbc)tips+=`<div class="tips"><b>백혈구가 낮을 때 음식 안전</b><ul><li>회·생굴·육회, 덜 익은 계란, 씻지 않은 생채소와 생과일 껍질, 생꿀(살균하지 않은 꿀)은 피하세요.</li><li>요리 전 손을 20초 씻고, 날고기용 도마·칼은 따로 쓰세요.</li><li>모든 고기·생선·계란은 속까지 완전히 익혀서.</li><li>남은 음식은 2시간 안에 냉장하고, 다시 데울 때는 속까지 펄펄 끓을 만큼(74℃ 이상) 한 번만 데워 드세요.</li><li>그래서 오늘 메뉴에서 꿀이 들어간 음식, 생과일 셔벗, 생 마 음료는 빼 두었습니다.</li></ul></div>`;
+if(S.wbc)tips+=`<div class="tips"><b>백혈구가 낮을 때 음식 안전</b><ul><li>회·생굴·육회, 덜 익은 계란, 씻지 않은 생채소와 생과일 껍질은 피하세요.</li><li>모든 고기·생선·계란은 속까지 완전히 익혀서.</li><li>남은 음식은 바로 냉장, 하루 안에 다시 데워 드세요.</li></ul></div>`;
 $('tips').innerHTML=tips;
 $('toMeals').hidden=!!S.red.length||S.sym.includes('swal');
 if(S.red.length){$('meals').innerHTML='<div class="card"><b>지금은 연락이 먼저입니다.</b><p style="margin:4px 0 0">치료팀과 통화한 뒤 위의 응급 증상 선택을 풀면 메뉴가 다시 보입니다.</p></div>';return}
@@ -380,7 +342,7 @@ function alertWhy(){
 const w=[];const a0=dayAvg(dayKey(0)),a1=dayAvg(dayKey(1)),a2=dayAvg(dayKey(2));
 if((lowDay(dayKey(0))&&lowDay(dayKey(1)))||(lowDay(dayKey(1))&&lowDay(dayKey(2))))w.push('이틀 연속, 기록한 끼니 기준으로 평균 절반도 못 드셨습니다.');
 const ws=[];for(let o=0;o<7;o++){const r=S.log[dayKey(o)];if(r&&r.wt)ws.push(+r.wt)}
-if(ws.length>=2){const now=ws[0],mx=Math.max(...ws);if(mx-now>=2||(mx-now)/mx>=0.02)w.push('일주일 사이 체중이 '+(mx-now).toFixed(1)+'kg 줄었습니다.')}
+if(ws.length>=2){const now=ws[0],mx=Math.max(...ws);if(mx-now>=2||(mx-now)/mx>=0.03)w.push('일주일 사이 체중이 '+(mx-now).toFixed(1)+'kg 줄었습니다.')}
 return w}
 
 function renderAsk(){
