@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#e2572b">
+<meta name="theme-color" content="#c2410c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="한 숟갈">
@@ -18,29 +18,32 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#1b1310);--ink:light-dark(#2a1a12,#f6ece6);--soft:light-dark(#6b5448,#c9b3a7);
---main:#e2572b;--mainInk:#fff;--sup:light-dark(#3b2418,#2a1c15);--card:light-dark(#fff6f1,#2a1d17);--line:light-dark(#f0dcd1,#3e2c24);
+--main:#c2410c;--mainTxt:light-dark(#c2410c,#f08a5d);--mainInk:#fff;--sup:light-dark(#3b2418,#2a1c15);--sel:light-dark(#3b2418,#c2410c);--btnLine:light-dark(#3b2418,#c9b3a7);--card:light-dark(#fff6f1,#2a1d17);--line:light-dark(#f0dcd1,#7a5a4a);
 --acc:light-dark(#1f7a4c,#5fc48f);--red:#c4161c;--redbg:light-dark(#fde8e8,#3a1213)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px;word-break:keep-all;overflow-wrap:anywhere}
 h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 header{background:var(--main);color:var(--mainInk)}
-header .wrap{display:flex;align-items:center;gap:14px;padding-block:18px 22px}
-header h1{font-size:clamp(32px,8vw,46px)}
-header p{margin:2px 0 0;font-size:15px;opacity:.95}
-header svg{flex:none;width:84px;height:84px}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:10px 12px}
+header h1{font-size:clamp(28px,7vw,40px)}
+header p{margin:0;font-size:15px}
+header svg{flex:none;width:52px;height:52px}
 .note{font-size:13px;color:var(--soft)}
 section{padding:20px 0 6px}
 section>h2{font-size:26px;margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:8px 14px;border-radius:22px;border:2px solid var(--line);background:var(--bg);font-size:16px}
-.chip[aria-pressed=true]{background:var(--sup);border-color:var(--sup);color:#fff}
+.chip[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff;font-weight:700}
 .chip.warn[aria-pressed=true]{background:var(--red);border-color:var(--red)}
-.alarm{background:var(--redbg);border-left:6px solid var(--red);padding:14px 16px;border-radius:8px;margin:12px 0}
+.alarm{background:var(--redbg);border:2px solid var(--red);padding:14px 16px;border-radius:12px;margin:12px 0}
+.alarm .row,.calls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+a.btn.red{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
 .alarm h3{color:var(--red);font-size:22px;margin-bottom:6px}
 .alarm p{margin:4px 0}
 .tips{background:var(--card);border-radius:12px;padding:12px 16px;margin:12px 0}
@@ -49,21 +52,22 @@ section>h2{font-size:26px;margin-bottom:10px}
 .meals{display:grid;gap:12px}
 .meal{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
 .meal .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.meal .slot{font-size:14px;font-weight:700;color:var(--main)}
+.meal .slot{font-size:15px;font-weight:700;color:var(--mainTxt)}
 .meal h3{font-size:24px;margin:2px 0 4px}
 .meal .why{font-size:15px;color:var(--soft);margin:0}
 .meal .han{font-size:15px;margin:8px 0 0;padding:8px 10px;border-radius:8px;background:light-dark(#eaf5ee,#16291f);color:var(--ink)}
 .meal .han b{color:var(--acc)}
 .meal .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--sup);background:var(--bg);font-weight:500}
-.btn.pri{background:var(--sup);color:#fff}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--btnLine);background:var(--bg);font-weight:500}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.pri{background:var(--sel);border-color:var(--sel);color:#fff}
 .btn.acc{border-color:var(--acc);color:var(--acc)}
 .btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
 details.how{margin-top:10px}
 details.how summary{cursor:pointer;font-weight:700;min-height:32px}
 details.how ol{margin:6px 0;padding-inline-start:22px}
 .tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:var(--card);color:var(--soft);margin-inline-end:4px}
-nav.tabs{position:fixed;inset:auto 0 0 0;background:var(--sup);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs{position:fixed;inset:auto 0 0 0;background:var(--sup);border-top:2px solid light-dark(transparent,#7a5a4a);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:5;padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs a{color:#f3e2d8;text-decoration:none;text-align:center;padding:10px 4px 12px;font-size:15px;min-height:60px;display:flex;flex-direction:column;justify-content:center}
 nav.tabs a[aria-current=page]{background:var(--main);color:#fff;font-weight:700}
 nav.tabs svg{width:22px;height:22px;margin:0 auto 2px;display:block}
@@ -77,7 +81,7 @@ nav.tabs svg{width:22px;height:22px;margin:0 auto 2px;display:block}
 .eat{display:grid;gap:10px}
 .eat .r{display:grid;grid-template-columns:4em minmax(0,1fr);align-items:center;gap:8px}
 .seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.seg button{min-height:44px;border:2px solid var(--line);background:var(--bg);border-radius:8px;font-size:14px;padding:0}
+.seg button{min-height:44px;border:2px solid var(--line);background:var(--bg);border-radius:8px;font-size:15px;padding:0}
 .seg button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
 .bars{display:grid;gap:6px;margin-top:8px}
 .bars .b{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14px}
@@ -85,8 +89,8 @@ nav.tabs svg{width:22px;height:22px;margin:0 auto 2px;display:block}
 .bars .t i{display:block;height:100%;background:var(--main);border-radius:9px}
 .bars .t i.low{background:var(--red)}
 label.f{display:block;font-weight:500;margin:10px 0 4px}
-input[type=number],input[type=text],select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg)}
-.call{background:var(--sup);color:#fff;border-radius:14px;padding:16px;margin:12px 0}
+input[type=number],input[type=text],input[type=tel],select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg)}
+.call{background:var(--sup);color:#fff;border-radius:14px;padding:16px;margin:12px 0;border:2px solid light-dark(transparent,#7a5a4a)}
 .call h3{font-size:24px}
 .call .num{font-size:22px;font-weight:700;letter-spacing:.5px}
 .call a{color:#fff}
@@ -97,6 +101,11 @@ pre.sum{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);
 footer{padding:20px 0 8px;font-size:13px;color:var(--soft)}
 .install{display:none;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0 0}
 .install.show{display:block}
+body:not([data-v=today]) .install{display:none!important}
+.jump{width:100%;margin-top:12px}
+.err{color:var(--red);font-size:15px;margin:4px 0 0;min-height:0}
+input[aria-invalid=true]{border-color:var(--red)}
+details.tips summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:44px;display:flex;align-items:center}
 .install h2{font-size:22px;margin-bottom:4px}
 .install p{margin:4px 0}
 .install .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -135,6 +144,7 @@ footer{padding:20px 0 8px;font-size:13px;color:var(--soft)}
 <select id="stage"></select>
 <div class="chips" style="margin-top:10px"><button class="chip" id="lowwbc" aria-pressed="false">백혈구 수치가 낮다고 들었어요</button></div>
 <div id="tips"></div>
+<button class="btn pri jump" id="toMeals">오늘 메뉴 보기 ↓</button>
 </section>
 <section>
 <h2>오늘 메뉴</h2>
@@ -175,8 +185,8 @@ footer{padding:20px 0 8px;font-size:13px;color:var(--soft)}
 <p class="note" id="logdate"></p>
 <div class="eat" id="eat"></div>
 <div class="grid2" style="margin-top:6px">
-<div><label class="f" for="wt">오늘 체중 (kg)</label><input type="number" id="wt" inputmode="decimal" step="0.1" min="20" max="200" placeholder="예: 54.2"></div>
-<div><label class="f" for="water">물·음료 (컵)</label><input type="number" id="water" inputmode="numeric" min="0" max="20" placeholder="예: 6"></div>
+<div><label class="f" for="wt">오늘 체중 (kg)</label><input type="number" id="wt" inputmode="decimal" step="0.1" min="20" max="200" placeholder="예: 54.2" aria-describedby="wtMsg"><p class="err" id="wtMsg" aria-live="polite"></p></div>
+<div><label class="f" for="water">물·음료 (컵)</label><input type="number" id="water" inputmode="numeric" min="0" max="20" placeholder="예: 6" aria-describedby="waterMsg"><p class="err" id="waterMsg" aria-live="polite"></p></div>
 </div>
 </section>
 <section>
@@ -203,12 +213,15 @@ footer{padding:20px 0 8px;font-size:13px;color:var(--soft)}
 <div class="alarm">
 <h3>응급 증상은 이쪽이 먼저입니다</h3>
 <p>38℃ 이상 열, 하루 대부분 누워 지냄, 하루 종일 물도 못 넘김, 피가 섞인 구토·검은 변이 있으면 <b>치료받는 병원 → 응급실 → 119</b> 순서로 바로 연락하세요.</p>
+<div id="askCalls"></div>
+<label class="f" for="hosp">치료받는 병원 전화번호 (이 휴대폰에만 저장)</label>
+<input type="tel" id="hosp" inputmode="tel" autocomplete="off" placeholder="예: 02-1234-5678">
+<p class="err" id="hospMsg" aria-live="polite"></p>
 </div>
 <div class="call">
 <h3>식사·회복 상담</h3>
 <p style="margin:4px 0">이틀 넘게 절반도 못 드셨거나, 체중이 계속 빠질 때 영양 상담과 회복 입원 상담을 받으실 수 있습니다.</p>
-<p class="num">강남세종한방병원 대표번호: <span id="telText">연결 예정</span></p>
-<p class="note" style="color:#f3e2d8;margin:0">시제품이라 번호와 접수처는 아직 연결 전입니다. 전화 상담 중심으로 안내합니다.</p>
+<p class="note" style="color:#f3e2d8;margin:6px 0 0;font-size:15px">강남세종한방병원 상담 전화번호는 곧 이곳에 안내합니다.</p>
 </div>
 </section>
 <section>
@@ -218,7 +231,8 @@ footer{padding:20px 0 8px;font-size:13px;color:var(--soft)}
 <div style="margin:10px 0">
 <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px"><input type="checkbox" id="consent" style="width:24px;height:24px;flex:none;accent-color:var(--acc)"> <span>건강정보(먹은 양·체중·증상)를 상담에 쓰는 것에 동의합니다. 이 동의는 앱 이용과 별개이며, 동의하지 않아도 앱은 그대로 쓸 수 있습니다.</span></label>
 </div>
-<button class="btn pri" id="copySum" disabled>요약 복사</button>
+<button class="btn pri" id="copySum" disabled aria-describedby="copyHint">요약 복사</button>
+<p class="note" id="copyHint" style="font-size:15px;margin:6px 0 0">위 동의에 체크하면 복사할 수 있습니다.</p>
 </section>
 </div>
 
@@ -282,15 +296,20 @@ const M=[
 ];
 const SLOT=[['아','아침'],['점','점심'],['저','저녁'],['간','간식']];
 
-let S={red:[],sym:[],stage:'chemo',wbc:false,rot:{},shop:[],got:{},log:{}};
+let S={red:[],sym:[],stage:'chemo',wbc:false,rot:{},shop:[],got:{},log:{},day:'',hosp:''};
 const KEY='hansutgal-v1';
 try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
+// 응급 증상과 오늘 몸 상태는 그날만 유효: 날짜가 바뀌면 비운다
+function freshDay(){if(S.day!==today()){S.red=[];S.sym=[];S.rot={};S.day=today();save&&save()}}
+const telHref=v=>'tel:'+String(v).replace(/[^0-9+]/g,'');
+function callBtns(){return `<div class="calls">${S.hosp?`<a class="btn red" href="${telHref(S.hosp)}">치료 병원 전화</a>`:''}<a class="btn red" href="tel:119">119 전화</a></div>`+(S.hosp?'':'<p class="note" style="font-size:15px;margin:6px 0 0">치료 병원 번호는 ‘상담’ 탭에 저장해 두면 여기서 바로 걸 수 있습니다.</p>')}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1800)};
 
 function chips(el,list,arr,cls){$(el).innerHTML=list.map(([k,l])=>`<button class="chip ${cls||''}" data-k="${k}" aria-pressed="${S[arr].includes(k)}">${l}</button>`).join('')}
 
 function score(d){
+if(d.id==='shake'&&!S.sym.some(k=>['app','swal','tired'].includes(k)))return -99;
 const g=d.g.split(' '),x=d.x.split(' ').filter(Boolean);let s=0;
 for(const k of S.sym){if(g.includes(k))s+=3;if(x.includes(k))s-=20}
 if(g.includes(S.stage))s+=2;
@@ -307,8 +326,8 @@ function renderToday(){
 chips('redflags',RED,'red','warn');chips('symptoms',SYM,'sym');
 $('stage').innerHTML=STAGE.map(([k,l])=>`<option value="${k}"${S.stage===k?' selected':''}>${l}</option>`).join('');
 $('lowwbc').setAttribute('aria-pressed',S.wbc);
-$('alarm').innerHTML=S.red.length?`<div class="alarm" role="alert"><h3>식사보다 연락이 먼저입니다</h3><p><b>${S.red.map(k=>RED.find(r=>r[0]===k)[1]).join(', ')}</b></p><p>치료받는 병원에 먼저 전화하세요. 연결이 안 되면 가까운 응급실로 가거나 <b>119</b>에 전화하세요.</p></div>`:'';
-let tips=S.sym.slice(0,3).map(k=>{const t=TIPS[k];return `<div class="tips"><b>${t[0]}</b><ul>${t.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul></div>`}).join('');
+$('alarm').innerHTML=S.red.length?`<div class="alarm" role="alert"><h3>식사보다 연락이 먼저입니다</h3><p><b>${S.red.map(k=>RED.find(r=>r[0]===k)[1]).join(', ')}</b></p><p>치료받는 병원에 먼저 전화하세요. 연결이 안 되면 가까운 응급실로 가거나 <b>119</b>에 전화하세요.</p>${callBtns()}</div>`:'';
+let tips=S.sym.length?`<details class="tips"><summary>오늘 상태에 맞는 먹는 요령 보기 (${Math.min(S.sym.length,3)})</summary>${S.sym.slice(0,3).map(k=>{const t=TIPS[k];return `<b>${t[0]}</b><ul>${t.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul>`}).join('')}</details>`:'';
 if(S.wbc)tips+=`<div class="tips"><b>백혈구가 낮을 때 음식 안전</b><ul><li>회·생굴·육회, 덜 익은 계란, 씻지 않은 생채소와 생과일 껍질은 피하세요.</li><li>모든 고기·생선·계란은 속까지 완전히 익혀서.</li><li>남은 음식은 바로 냉장, 하루 안에 다시 데워 드세요.</li></ul></div>`;
 $('tips').innerHTML=tips;
 const used=new Set();$('meals').innerHTML=SLOT.map(([k,l])=>{const d=pick(k,used);if(!d)return'';used.add(d.id);const inShop=S.shop.includes(d.id);
@@ -349,10 +368,13 @@ if(ws.length>=2){const now=ws[0],mx=Math.max(...ws);if(mx-now>=2||(mx-now)/mx>=0
 return w}
 
 function renderAsk(){
+$('askCalls').innerHTML=callBtns();if(document.activeElement!==$('hosp'))$('hosp').value=S.hosp||'';
 const why=alertWhy();
 $('askReason').innerHTML=why.length?`<div class="card"><b>지금 상담을 권하는 이유</b><p style="margin:4px 0">${why.join('<br>')}</p></div>`:'';
 const L=[];L.push('[한 숟갈 식사 기록 요약]');
 const st=STAGE.find(s=>s[0]===S.stage);L.push('치료 단계: '+(st?st[1]:''));
+if(S.red.length)L.push('응급 증상: '+S.red.map(k=>RED.find(r=>r[0]===k)[1]).join(', '));
+if(S.wbc)L.push('백혈구 수치가 낮다고 들음');
 L.push('오늘 상태: '+(S.sym.length?S.sym.map(k=>SYM.find(s=>s[0]===k)[1]).join(', '):'특별히 없음'));
 for(let o=2;o>=0;o--){const dk=dayKey(o),r=S.log[dk];if(!r)continue;const p=['아','점','저'].map((s,i)=>['아침','점심','저녁'][i]+' '+(r[s]==null?'-':AMT[r[s]])).join(', ');L.push(dk.slice(5).replace('-','.')+': '+p+(r.wt?', 체중 '+r.wt+'kg':'')+(r.water?', 물 '+r.water+'컵':''))}
 if(why.length)L.push('알림: '+why.join(' '));
@@ -360,7 +382,7 @@ $('summary').textContent=L.join('\n');
 $('copySum').disabled=!$('consent').checked;
 }
 
-function route(){const v=(location.hash||'#today').slice(1);const ok=['today','family','log','ask'].includes(v)?v:'today';
+function route(){freshDay();const v=(location.hash||'#today').slice(1);const ok=['today','family','log','ask'].includes(v)?v:'today';document.body.dataset.v=ok;
 document.querySelectorAll('.view').forEach(e=>e.classList.toggle('show',e.id==='v-'+ok));
 document.querySelectorAll('nav.tabs a').forEach(a=>a.dataset.v===ok?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 ({today:renderToday,family:renderFamily,log:renderLog,ask:renderAsk})[ok]();window.scrollTo(0,0)}
@@ -370,7 +392,8 @@ function tog(arr,k){const i=S[arr].indexOf(k);i<0?S[arr].push(k):S[arr].splice(i
 document.addEventListener('click',e=>{
 const b=e.target.closest('button');if(!b)return;
 if(b.closest('#redflags')){tog('red',b.dataset.k);save();renderToday();if(S.red.length)$('alarm').scrollIntoView({block:'center'})}
-else if(b.closest('#symptoms')){tog('sym',b.dataset.k);S.rot={};save();renderToday()}
+else if(b.closest('#symptoms')){tog('sym',b.dataset.k);S.rot={};save();renderToday();toast('몸 상태에 맞춰 메뉴를 바꿨어요. 아래 ‘오늘 메뉴 보기’')}
+else if(b.id==='toMeals'){$('meals').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
 else if(b.id==='lowwbc'){S.wbc=!S.wbc;save();renderToday()}
 else if(b.dataset.next){S.rot[b.dataset.next]=(S.rot[b.dataset.next]||0)+1;save();renderToday()}
 else if(b.dataset.shop){const id=b.dataset.shop;if(!S.shop.includes(id)){S.shop.push(id);toast('장보기에 담았습니다')}else{S.shop=S.shop.filter(x=>x!==id);toast('장보기에서 뺐습니다')}save();renderToday()}
@@ -386,9 +409,13 @@ else if(b.id==='wipeNo'){$('wipeAsk').innerHTML=''}
 });
 document.addEventListener('change',e=>{
 const t=e.target;
-if(t.id==='stage'){S.stage=t.value;S.rot={};save();renderToday()}
+if(t.id==='stage'){S.stage=t.value;S.rot={};save();renderToday();toast('치료 단계에 맞춰 메뉴를 바꿨어요')}
 else if(t.dataset.g){S.got[t.dataset.g]=t.checked;save();renderFamily()}
-else if(t.id==='wt'||t.id==='water'){const r=rec(today());r[t.id]=t.value===''?null:+t.value;save();renderLog()}
+else if(t.id==='wt'||t.id==='water'){const lim=t.id==='wt'?[20,200,'체중은 20~200kg 사이로 적어 주세요. 예: 54.2']:[0,20,'물·음료는 0~20컵 사이로 적어 주세요.'];const v=t.value===''?null:+t.value;const msg=$(t.id+'Msg');
+ if(v!=null&&(!isFinite(v)||v<lim[0]||v>lim[1])){t.setAttribute('aria-invalid','true');msg.textContent=lim[2];return}
+ t.removeAttribute('aria-invalid');msg.textContent='';const r=rec(today());r[t.id]=v;save();renderLog()}
+else if(t.id==='hosp'){const v=t.value.trim();if(v&&!/^[0-9+\-() ]{7,20}$/.test(v)){t.setAttribute('aria-invalid','true');$('hospMsg').textContent='숫자와 - 만 써 주세요. 예: 02-1234-5678';return}
+ t.removeAttribute('aria-invalid');$('hospMsg').textContent='';S.hosp=v;save();renderAsk();toast(v?'병원 번호를 저장했습니다':'병원 번호를 지웠습니다')}
 else if(t.id==='consent'){$('copySum').disabled=!t.checked}
 });
 addEventListener('hashchange',route);
