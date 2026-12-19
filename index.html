@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e2572b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="한 숟갈">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>한 숟갈 — 항암 중 식사 도우미</title>
+<meta name="claude:search" content="항암 치료 중인 환자와 보호자가 오늘 몸 상태를 누르면 오늘 먹기 쉬운 메뉴와 조리법을 보여 주는 휴대폰 앱 시제품입니다. 보호자용 장보기 목록, 끼니별 먹은 양 기록, 못 먹는 날이 이어질 때 상담 안내가 있습니다. 감 빛 머리띠와 큰 버튼의 식단 도우미 화면입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1b1310);--ink:light-dark(#2a1a12,#f6ece6);--soft:light-dark(#6b5448,#c9b3a7);
+--main:#e2572b;--mainInk:#fff;--sup:light-dark(#3b2418,#2a1c15);--card:light-dark(#fff6f1,#2a1d17);--line:light-dark(#f0dcd1,#3e2c24);
+--acc:light-dark(#1f7a4c,#5fc48f);--red:#c4161c;--redbg:light-dark(#fde8e8,#3a1213)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header{background:var(--main);color:var(--mainInk)}
+header .wrap{display:flex;align-items:center;gap:14px;padding-block:18px 22px}
+header h1{font-size:clamp(32px,8vw,46px)}
+header p{margin:2px 0 0;font-size:15px;opacity:.95}
+header svg{flex:none;width:84px;height:84px}
+.note{font-size:13px;color:var(--soft)}
+section{padding:20px 0 6px}
+section>h2{font-size:26px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:22px;border:2px solid var(--line);background:var(--bg);font-size:16px}
+.chip[aria-pressed=true]{background:var(--sup);border-color:var(--sup);color:#fff}
+.chip.warn[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.alarm{background:var(--redbg);border-left:6px solid var(--red);padding:14px 16px;border-radius:8px;margin:12px 0}
+.alarm h3{color:var(--red);font-size:22px;margin-bottom:6px}
+.alarm p{margin:4px 0}
+.tips{background:var(--card);border-radius:12px;padding:12px 16px;margin:12px 0}
+.tips ul{margin:6px 0 0;padding-inline-start:20px}
+.tips b{color:var(--acc)}
+.meals{display:grid;gap:12px}
+.meal{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.meal .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.meal .slot{font-size:14px;font-weight:700;color:var(--main)}
+.meal h3{font-size:24px;margin:2px 0 4px}
+.meal .why{font-size:15px;color:var(--soft);margin:0}
+.meal .han{font-size:15px;margin:8px 0 0;padding:8px 10px;border-radius:8px;background:light-dark(#eaf5ee,#16291f);color:var(--ink)}
+.meal .han b{color:var(--acc)}
+.meal .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--sup);background:var(--bg);font-weight:500}
+.btn.pri{background:var(--sup);color:#fff}
+.btn.acc{border-color:var(--acc);color:var(--acc)}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+details.how{margin-top:10px}
+details.how summary{cursor:pointer;font-weight:700;min-height:32px}
+details.how ol{margin:6px 0;padding-inline-start:22px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:var(--card);color:var(--soft);margin-inline-end:4px}
+nav.tabs{position:fixed;inset:auto 0 0 0;background:var(--sup);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{color:#f3e2d8;text-decoration:none;text-align:center;padding:10px 4px 12px;font-size:15px;min-height:60px;display:flex;flex-direction:column;justify-content:center}
+nav.tabs a[aria-current=page]{background:var(--main);color:#fff;font-weight:700}
+nav.tabs svg{width:22px;height:22px;margin:0 auto 2px;display:block}
+.view{display:none}.view.show{display:block}
+.shop{list-style:none;padding:0;margin:0}
+.shop li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.shop input{width:24px;height:24px;accent-color:var(--acc)}
+.shop li.done span{text-decoration:line-through;color:var(--soft)}
+.shop small{color:var(--soft);margin-inline-start:auto;text-align:end}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.eat{display:grid;gap:10px}
+.eat .r{display:grid;grid-template-columns:4em minmax(0,1fr);align-items:center;gap:8px}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.seg button{min-height:44px;border:2px solid var(--line);background:var(--bg);border-radius:8px;font-size:14px;padding:0}
+.seg button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+.bars{display:grid;gap:6px;margin-top:8px}
+.bars .b{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14px}
+.bars .t{height:18px;background:var(--card);border-radius:9px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--main);border-radius:9px}
+.bars .t i.low{background:var(--red)}
+label.f{display:block;font-weight:500;margin:10px 0 4px}
+input[type=number],input[type=text],select{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg)}
+.call{background:var(--sup);color:#fff;border-radius:14px;padding:16px;margin:12px 0}
+.call h3{font-size:24px}
+.call .num{font-size:22px;font-weight:700;letter-spacing:.5px}
+.call a{color:#fff}
+.card{background:var(--card);border-radius:12px;padding:14px 16px;margin:10px 0}
+pre.sum{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:10px;font:14px/1.6 "Noto Sans KR",sans-serif}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+footer{padding:20px 0 8px;font-size:13px;color:var(--soft)}
+.install{display:none;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0 0}
+.install.show{display:block}
+.install h2{font-size:22px;margin-bottom:4px}
+.install p{margin:4px 0}
+.install .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.install ol{margin:6px 0 0;padding-inline-start:22px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M40 10c-6 8 6 12 0 20M52 8c-6 8 6 12 0 20M64 10c-6 8 6 12 0 20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/><path d="M12 46h76c0 22-17 38-38 38S12 68 12 46z" fill="#fff"/><path d="M12 46h76" stroke="#3b2418" stroke-width="5" stroke-linecap="round"/><ellipse cx="50" cy="46" rx="34" ry="5" fill="#f6d9c6"/><path d="M34 90h32" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+<div><h1>한 숟갈</h1><p>오늘 몸 상태에 맞춰, 먹을 수 있는 것부터 한 숟갈씩</p></div>
+</div></header>
+
+<main class="wrap">
+
+<div class="install" id="install" aria-labelledby="installH">
+<h2 id="installH">휴대폰에 앱으로 설치하기</h2>
+<p>홈 화면에 ‘한 숟갈’ 아이콘이 생기고, 인터넷이 안 될 때도 열립니다. 가입은 없습니다.</p>
+<div id="installHow"></div>
+<div class="row"><button class="btn pri" id="installBtn" hidden>홈 화면에 설치</button><button class="btn" id="installClose">다음에 하기</button></div>
+</div>
+
+<!-- 오늘 -->
+<div class="view" id="v-today">
+<section>
+<h2>지금 이런 게 있나요?</h2>
+<p class="note">하나라도 있으면 식사보다 먼저 연락하세요.</p>
+<div class="chips" id="redflags"></div>
+<div id="alarm"></div>
+</section>
+<section>
+<h2>오늘 몸 상태</h2>
+<p class="note">해당하는 것을 모두 누르세요. 없으면 그냥 두세요.</p>
+<div class="chips" id="symptoms"></div>
+<label class="f" for="stage">치료 단계</label>
+<select id="stage"></select>
+<div class="chips" style="margin-top:10px"><button class="chip" id="lowwbc" aria-pressed="false">백혈구 수치가 낮다고 들었어요</button></div>
+<div id="tips"></div>
+</section>
+<section>
+<h2>오늘 메뉴</h2>
+<p class="note">마음에 안 들면 ‘다른 메뉴’를 누르세요. ‘장보기에 담기’를 누르면 재료가 보호자 탭에 모입니다.</p>
+<div class="meals" id="meals"></div>
+</section>
+</div>
+
+<!-- 보호자 -->
+<div class="view" id="v-family">
+<section>
+<h2>보호자 장보기</h2>
+<p class="note">오늘 메뉴에서 담은 음식의 재료를 모았습니다. 카카오톡으로 가족에게 보내려면 ‘목록 복사’를 누르세요.</p>
+<ul class="shop" id="shop"></ul>
+<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<button class="btn pri" id="copyShop">목록 복사</button>
+<button class="btn" id="clearShop">목록 비우기</button>
+</div>
+</section>
+<section>
+<h2>보호자가 요리할 때</h2>
+<div id="cookList"></div>
+<div class="tips">
+<b>보호자가 꼭 알아 둘 것</b>
+<ul>
+<li>많이 차리기보다 <b>작은 그릇에 조금씩</b>, 하루 5~6번 나눠 드리세요.</li>
+<li>요리 냄새가 메스꺼움을 부르면 환자가 없는 곳에서 요리하고, 식혀서 드리세요.</li>
+<li>“더 드세요”보다 “한 숟갈만”이 부담이 적습니다. 남겨도 괜찮다고 말해 주세요.</li>
+<li>얼마나 드셨는지 ‘기록’ 탭에 남기면, 못 드시는 날이 이어질 때 바로 알 수 있습니다.</li>
+</ul></div>
+</section>
+</div>
+
+<!-- 기록 -->
+<div class="view" id="v-log">
+<section>
+<h2>오늘 얼마나 드셨나요?</h2>
+<p class="note" id="logdate"></p>
+<div class="eat" id="eat"></div>
+<div class="grid2" style="margin-top:6px">
+<div><label class="f" for="wt">오늘 체중 (kg)</label><input type="number" id="wt" inputmode="decimal" step="0.1" min="20" max="200" placeholder="예: 54.2"></div>
+<div><label class="f" for="water">물·음료 (컵)</label><input type="number" id="water" inputmode="numeric" min="0" max="20" placeholder="예: 6"></div>
+</div>
+</section>
+<section>
+<h2>지난 7일</h2>
+<p class="note">하루에 드신 양을 끼니 평균으로 보여 줍니다. 절반 아래는 빨간색입니다.</p>
+<div class="bars" id="bars"></div>
+<div id="logAlert"></div>
+</section>
+<section>
+<div class="card">
+<b>기록은 이 휴대폰에만 저장됩니다.</b>
+<p class="note" style="margin:4px 0 0">가입이 없고 병원으로 자동 전송되지 않습니다. 상담할 때 ‘상담’ 탭의 요약을 직접 읽어 주시거나 보여 주시면 됩니다.</p>
+<button class="btn" id="wipe" style="margin-top:8px">기록 모두 지우기</button>
+<div id="wipeAsk"></div>
+</div>
+</section>
+</div>
+
+<!-- 상담 -->
+<div class="view" id="v-ask">
+<section>
+<h2>상담 연결</h2>
+<div id="askReason"></div>
+<div class="alarm">
+<h3>응급 증상은 이쪽이 먼저입니다</h3>
+<p>38℃ 이상 열, 하루 대부분 누워 지냄, 하루 종일 물도 못 넘김, 피가 섞인 구토·검은 변이 있으면 <b>치료받는 병원 → 응급실 → 119</b> 순서로 바로 연락하세요.</p>
+</div>
+<div class="call">
+<h3>식사·회복 상담</h3>
+<p style="margin:4px 0">이틀 넘게 절반도 못 드셨거나, 체중이 계속 빠질 때 영양 상담과 회복 입원 상담을 받으실 수 있습니다.</p>
+<p class="num">강남세종한방병원 대표번호: <span id="telText">연결 예정</span></p>
+<p class="note" style="color:#f3e2d8;margin:0">시제품이라 번호와 접수처는 아직 연결 전입니다. 전화 상담 중심으로 안내합니다.</p>
+</div>
+</section>
+<section>
+<h2>상담할 때 읽어 줄 요약</h2>
+<p class="note">최근 기록으로 만든 요약입니다. 이름·주민번호 같은 개인정보는 넣지 않았습니다.</p>
+<pre class="sum" id="summary"></pre>
+<div style="margin:10px 0">
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:15px"><input type="checkbox" id="consent" style="width:24px;height:24px;flex:none;accent-color:var(--acc)"> <span>건강정보(먹은 양·체중·증상)를 상담에 쓰는 것에 동의합니다. 이 동의는 앱 이용과 별개이며, 동의하지 않아도 앱은 그대로 쓸 수 있습니다.</span></label>
+</div>
+<button class="btn pri" id="copySum" disabled>요약 복사</button>
+</section>
+</div>
+
+<footer>
+한 숟갈은 의료기기가 아니며 진단·치료를 대신하지 않습니다. 메뉴는 항암 중 식사에 관한 일반적인 안내입니다. 당뇨·신장 질환이 있거나, 담당 의료진이 정한 식사 제한(예: 와파린 복용 중 채소 양, 일부 항암제와 자몽)이 있으면 그 지시를 먼저 따르세요. 한방 설명은 식재료를 전통적으로 써 온 방식을 소개한 것으로 치료 효과를 뜻하지 않습니다.<br>시제품 · 2026-12 · 감수 원장:
+</footer>
+</main>
+
+<nav class="tabs" aria-label="화면">
+<a href="#today" data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11h18a9 9 0 0 1-18 0zM8 4c-1 2 1 3 0 5M12 3c-1 2 1 3 0 5M16 4c-1 2 1 3 0 5"/></svg>오늘 메뉴</a>
+<a href="#family" data-v="family"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h2l2 10h10l2-7H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>보호자</a>
+<a href="#log" data-v="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V10M10 20V5M15 20v-7M20 20V8"/></svg>기록</a>
+<a href="#ask" data-v="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>상담</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayKey=off=>{const d=new Date();d.setDate(d.getDate()-off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+const RED=[['fever','38℃ 이상 열'],['bed','하루 대부분 누워 지냄'],['nowater','하루 종일 물도 못 넘김'],['blood','피 섞인 구토·검은 변'],['diar6','하루 6번 넘는 설사']];
+const SYM=[['nau','메스꺼움·구토'],['app','입맛이 없음'],['sore','입안이 헐었음'],['diar','설사'],['con','변비'],['taste','맛이 이상함(쓴맛·쇠맛)'],['swal','삼키기 힘듦'],['tired','너무 지쳐서 요리 못 함']];
+const STAGE=[['chemo','항암 주사 맞은 뒤 1주'],['rest','항암 쉬는 주'],['radio','방사선 치료 중'],['op','수술 뒤 회복 중'],['after','치료 끝나고 회복기']];
+const TIPS={
+nau:['메스꺼울 때','차갑거나 실온인 음식이 냄새가 적어 편합니다.','국물과 밥을 따로, 식사 중 물은 조금만, 30분 뒤에 마시세요.','일어나자마자 누룽지·크래커처럼 마른 음식을 조금 드세요.'],
+app:['입맛이 없을 때','배고플 때를 기다리지 말고 2~3시간마다 조금씩 드세요.','한 입에 영양이 많은 것(계란·두부·죽에 참기름)을 먼저.','드시고 싶은 음식이 떠오르면 그게 오늘의 정답입니다.'],
+sore:['입안이 헐었을 때','맵고 짜고 신 것, 뜨거운 것, 바삭한 것은 피하세요.','미지근하게 식혀 부드럽게 갈거나 으깨서 드세요.','빨대를 쓰면 상처에 덜 닿습니다.'],
+diar:['설사할 때','물을 조금씩 자주, 하루 8컵 이상 드세요.','기름진 것·우유·생채소·잡곡은 잠시 쉬세요.','흰죽·바나나·감자처럼 부드럽고 담백한 것을.'],
+con:['변비일 때','물을 충분히, 따뜻한 물을 아침에 한 컵.','고구마·오트밀·익힌 채소처럼 섬유가 있는 것을 조금씩 늘리세요.','기운이 되면 가볍게 걷기를 함께 하세요.'],
+taste:['맛이 이상할 때','쇠맛이 나면 쇠 수저 대신 나무·플라스틱 수저를 써 보세요.','고기가 쓰게 느껴지면 생선·두부·계란으로 바꾸세요.','입안이 괜찮다면 유자·레몬처럼 상큼한 맛이 도움이 됩니다.'],
+swal:['삼키기 힘들 때','죽·미음·계란찜처럼 부드럽고 촉촉한 것을.','한 숟갈을 작게, 앉은 자세로 천천히.','사레가 자주 들면 담당 병원에 꼭 알리세요.'],
+tired:['요리할 힘이 없을 때','10분 안에 되는 메뉴만 골라 드립니다.','기운 있는 날 죽을 넉넉히 끓여 한 번 먹을 만큼 얼려 두세요.','보호자 탭의 장보기 목록을 가족에게 보내 도움을 받으세요.']};
+
+// 메뉴: g=도움 되는 상태, x=피할 상태, m=끼니(아,점,저,간)
+const M=[
+{id:'rice',n:'흰쌀죽',m:'아점저',t:30,g:'nau sore diar swal',x:'',i:[['쌀','1/2컵'],['물','5컵'],['소금','조금']],s:['쌀을 30분 불립니다.','물을 붓고 약한 불에서 저어 가며 25분 끓입니다.','미지근하게 식혀 소금 조금만.'],w:'냄새가 거의 없고 부드러워 속이 불편한 날의 기본입니다.',h:'한방 식사 원칙은 <b>따뜻하게·부드럽게·조금씩</b>입니다. 죽은 그 원칙에 가장 잘 맞는 음식입니다.'},
+{id:'pumpkin',n:'단호박죽',m:'아간',t:25,g:'app swal con sore',x:'diar',i:[['단호박','1/4통'],['찹쌀가루','2큰술'],['꿀','1작은술']],s:['단호박을 쪄서 껍질을 벗깁니다.','물 2컵과 함께 곱게 갈아 끓입니다.','찹쌀가루 물로 농도를 맞추고 미지근하게.'],w:'달고 부드러워 입맛 없을 때 넘기기 쉽습니다.'},
+{id:'abalone',n:'전복죽',m:'아점저',t:40,g:'app swal op',x:'',i:[['전복','2마리'],['쌀','1/2컵'],['참기름','1큰술']],s:['전복을 손질해 잘게 썹니다.','참기름에 전복과 불린 쌀을 볶습니다.','물 5컵을 붓고 완전히 익을 때까지 끓입니다.'],w:'단백질이 있어 수술 뒤 회복기에 좋은 죽입니다. 전복은 반드시 완전히 익힙니다.'},
+{id:'egg',n:'부드러운 계란찜',m:'아점저',t:15,g:'sore swal app tired taste',x:'',i:[['계란','2개'],['물','1/2컵'],['새우젓 국물','조금']],s:['계란을 풀어 물과 섞어 체에 거릅니다.','중탕으로 약불 12분, 노른자까지 완전히 익힙니다.','미지근하게 식혀 드립니다.'],w:'한 숟갈에 단백질이 많고 씹을 필요가 거의 없습니다.'},
+{id:'tofu',n:'연두부 들기름 간장',m:'아점저간',t:5,g:'sore swal tired taste app',x:'',i:[['연두부','1팩'],['간장','1작은술'],['들기름','1작은술']],s:['연두부를 데워 그릇에 담습니다.','간장과 들기름을 아주 조금 뿌립니다.'],w:'5분이면 되는 단백질 반찬입니다. 고기가 쓰게 느껴질 때 대신하기 좋습니다.'},
+{id:'mu',n:'맑은 무국',m:'점저',t:25,g:'nau app op',x:'',i:[['무','1/4개'],['다시마','1장'],['국간장','조금']],s:['다시마로 국물을 냅니다.','무를 얇게 썰어 투명해질 때까지 끓입니다.','간은 약하게, 식혀서.'],w:'기름이 없어 냄새가 순하고 속이 편합니다.',h:'무는 예부터 소화를 돕는 식재료로 밥상에 올려 왔습니다.'},
+{id:'nurungji',n:'누룽지탕',m:'아간',t:10,g:'nau tired diar',x:'',i:[['누룽지','1줌'],['물','3컵']],s:['물에 누룽지를 넣고 10분 끓입니다.','한 김 식혀 조금씩 드십니다.'],w:'구수하고 마른 맛이라 아침 메스꺼움에 먼저 드시기 좋습니다.'},
+{id:'ginger',n:'연한 생강차',m:'간',t:10,g:'nau',x:'sore',i:[['생강','엄지 한 마디'],['꿀','1작은술']],s:['생강을 얇게 저며 물 2컵에 10분 끓입니다.','연하게 우려 꿀을 조금.','따뜻하게 또는 식혀서 조금씩.'],w:'메스꺼울 때 흔히 쓰는 차입니다. 혈소판이 낮거나 혈액을 묽게 하는 약을 드시면 의료진에게 먼저 물어보세요.',h:'생강은 한방에서 속을 따뜻하게 하는 재료로 써 왔습니다.'},
+{id:'pear',n:'배숙 (찐 배)',m:'간',t:30,g:'sore swal app',x:'diar',i:[['배','1개'],['대추','3알'],['꿀','1작은술']],s:['배 윗부분을 잘라 속을 파냅니다.','대추와 꿀을 넣고 뚜껑을 덮어 25분 찝니다.','미지근하게 식혀 숟가락으로 떠 드십니다.'],w:'부드럽고 달아 입안이 헐었을 때도 넘기기 쉽습니다.',h:'배숙은 예부터 목이 칼칼할 때 집에서 쪄 먹던 음식입니다.'},
+{id:'yam',n:'마 우유 갈아 마시기',m:'아간',t:5,g:'app swal tired',x:'diar',i:[['마','손가락 길이'],['우유','1컵']],s:['마 껍질을 벗겨 썹니다.','우유와 함께 곱게 갑니다.','바로 드십니다.'],w:'요리 없이 갈기만 하면 되는 한 잔입니다. 설사 중에는 우유를 쉬세요.',h:'마는 한방에서 산약이라 부르며 밥상과 약재 양쪽에 써 온 재료입니다.'},
+{id:'banana',n:'바나나 으깬 것',m:'간아',t:2,g:'diar sore swal tired',x:'',i:[['잘 익은 바나나','1개']],s:['껍질을 벗겨 포크로 으깹니다.'],w:'설사할 때 부드럽고 담백하게 드실 수 있는 과일입니다.'},
+{id:'potato',n:'감자 수프',m:'점저',t:25,g:'diar sore swal app',x:'',i:[['감자','2개'],['양파','1/4개'],['물','2컵']],s:['감자와 양파를 썰어 물에 푹 삶습니다.','곱게 갈아 소금 조금.','미지근하게.'],w:'담백하고 부드러워 설사나 입안 상처에 편합니다.'},
+{id:'chicken',n:'닭고기 채소죽',m:'점저',t:40,g:'app op after',x:'',i:[['닭가슴살','1쪽'],['쌀','1/2컵'],['당근','조금'],['애호박','조금']],s:['닭가슴살을 완전히 삶아 잘게 찢습니다.','닭 삶은 물에 불린 쌀과 다진 채소를 넣고 끓입니다.','쌀이 퍼지면 닭고기를 넣어 한소끔.'],w:'단백질과 채소를 한 그릇에. 회복기 기본 식사로 좋습니다.'},
+{id:'salmon',n:'유자 소스 흰살생선 구이',m:'점저',t:20,g:'taste app after',x:'sore',i:[['대구나 흰살생선','1토막'],['유자청','1큰술'],['간장','1작은술']],s:['생선을 속까지 완전히 굽습니다.','유자청과 간장을 섞어 살짝 바릅니다.'],w:'상큼한 맛이 쓴맛·쇠맛을 덜어 줍니다. 입안이 헐었으면 유자는 빼세요.'},
+{id:'seaweed',n:'소고기 미역국 (맑게)',m:'점저',t:35,g:'op after app',x:'taste',i:[['불린 미역','1줌'],['소고기 국거리','100g'],['국간장','조금']],s:['소고기를 참기름 조금에 볶습니다.','미역을 넣고 함께 볶다 물을 붓습니다.','20분 끓여 간은 약하게.'],w:'수술 뒤 회복기에 익숙한 국입니다. 고기에서 쇠맛이 나면 두부로 바꾸세요.'},
+{id:'sweetp',n:'찐 고구마',m:'간아',t:30,g:'con app',x:'diar',i:[['고구마','2개']],s:['껍질째 찜기에 30분 찝니다.','껍질을 벗겨 작게 잘라 드십니다.'],w:'섬유가 있어 변비에 도움이 되는 간식입니다. 물과 함께 드세요.'},
+{id:'oat',n:'오트밀 사과죽',m:'아',t:10,g:'con app tired',x:'diar',i:[['오트밀','1/2컵'],['우유나 두유','1컵'],['사과','1/4개']],s:['오트밀과 우유를 냄비에 넣고 5분 끓입니다.','사과를 잘게 썰어 넣고 2분 더.'],w:'10분 아침 식사. 섬유가 있어 변비일 때 좋습니다.'},
+{id:'veg',n:'부드럽게 익힌 나물 세 가지',m:'점저',t:20,g:'con after',x:'diar sore',i:[['시금치','1줌'],['애호박','1/2개'],['콩나물','1줌']],s:['채소를 각각 충분히 데치거나 볶아 부드럽게 익힙니다.','참기름·소금 조금으로 무칩니다.'],w:'생채소 대신 익힌 채소로 섬유를 챙깁니다.'},
+{id:'sorbet',n:'얼린 배·수박 셔벗',m:'간',t:5,g:'nau sore app',x:'diar',i:[['배나 수박','한 그릇'],['얼음틀','1개']],s:['과일을 갈아 얼음틀에 얼립니다.','한 조각씩 입에 물고 녹여 드십니다.'],w:'차가워서 냄새가 없고 입안을 시원하게 합니다.'},
+{id:'shake',n:'영양 음료 한 팩',m:'간아',t:1,g:'app swal tired',x:'',i:[['환자용 영양 음료','1팩']],s:['차게 해서 빨대로 조금씩 나눠 드십니다.'],w:'한 끼를 못 드신 날 열량과 단백질을 채우는 방법입니다. 어떤 제품이 맞는지는 영양 상담 때 물어보세요.'},
+{id:'jang',n:'두부 된장국 (순하게)',m:'점저',t:20,g:'app after taste',x:'sore',i:[['두부','1/2모'],['된장','1큰술'],['애호박','조금']],s:['멸치·다시마 국물에 된장을 연하게 풉니다.','두부와 애호박을 넣고 10분.'],w:'익숙한 집 맛이 입맛을 돌아오게 할 때가 많습니다.'},
+{id:'jujube',n:'대추 생강 미음',m:'아간',t:40,g:'app tired rest',x:'sore',i:[['대추','10알'],['쌀','1/3컵'],['생강','조금']],s:['대추를 물에 푹 끓여 씨를 빼고 거릅니다.','그 물에 불린 쌀을 갈아 넣고 미음으로 끓입니다.'],w:'은은하게 달아 기운 없을 때 넘기기 쉽습니다.',h:'대추와 생강은 한방 밥상에서 함께 써 온 짝입니다.'}
+];
+const SLOT=[['아','아침'],['점','점심'],['저','저녁'],['간','간식']];
+
+let S={red:[],sym:[],stage:'chemo',wbc:false,rot:{},shop:[],got:{},log:{}};
+const KEY='hansutgal-v1';
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1800)};
+
+function chips(el,list,arr,cls){$(el).innerHTML=list.map(([k,l])=>`<button class="chip ${cls||''}" data-k="${k}" aria-pressed="${S[arr].includes(k)}">${l}</button>`).join('')}
+
+function score(d){
+const g=d.g.split(' '),x=d.x.split(' ').filter(Boolean);let s=0;
+for(const k of S.sym){if(g.includes(k))s+=3;if(x.includes(k))s-=20}
+if(g.includes(S.stage))s+=2;
+if(S.sym.includes('tired')&&d.t>15)s-=6;
+if(!S.sym.length)s+=(g.includes('app')?1:0);
+return s}
+
+function pick(slot,used){
+const list=M.filter(d=>d.m.includes(slot)&&!used.has(d.id)).map(d=>({d,s:score(d)})).filter(o=>o.s>-10).sort((a,b)=>b.s-a.s||a.d.t-b.d.t);
+const r=(S.rot[slot]||0)%Math.max(list.length,1);
+return list[r]?list[r].d:null}
+
+function renderToday(){
+chips('redflags',RED,'red','warn');chips('symptoms',SYM,'sym');
+$('stage').innerHTML=STAGE.map(([k,l])=>`<option value="${k}"${S.stage===k?' selected':''}>${l}</option>`).join('');
+$('lowwbc').setAttribute('aria-pressed',S.wbc);
+$('alarm').innerHTML=S.red.length?`<div class="alarm" role="alert"><h3>식사보다 연락이 먼저입니다</h3><p><b>${S.red.map(k=>RED.find(r=>r[0]===k)[1]).join(', ')}</b></p><p>치료받는 병원에 먼저 전화하세요. 연결이 안 되면 가까운 응급실로 가거나 <b>119</b>에 전화하세요.</p></div>`:'';
+let tips=S.sym.slice(0,3).map(k=>{const t=TIPS[k];return `<div class="tips"><b>${t[0]}</b><ul>${t.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul></div>`}).join('');
+if(S.wbc)tips+=`<div class="tips"><b>백혈구가 낮을 때 음식 안전</b><ul><li>회·생굴·육회, 덜 익은 계란, 씻지 않은 생채소와 생과일 껍질은 피하세요.</li><li>모든 고기·생선·계란은 속까지 완전히 익혀서.</li><li>남은 음식은 바로 냉장, 하루 안에 다시 데워 드세요.</li></ul></div>`;
+$('tips').innerHTML=tips;
+const used=new Set();$('meals').innerHTML=SLOT.map(([k,l])=>{const d=pick(k,used);if(!d)return'';used.add(d.id);const inShop=S.shop.includes(d.id);
+return `<article class="meal"><div class="top"><span class="slot">${l}</span><span class="tag">${d.t<=10?d.t+'분':'약 '+d.t+'분'}</span></div>
+<h3>${d.n}</h3><p class="why">${d.w}</p>${d.h?`<p class="han"><b>한방 식사</b> · ${d.h}</p>`:''}
+<details class="how"><summary>만드는 법</summary><p class="note" style="margin:4px 0">재료: ${d.i.map(x=>x[0]+' '+x[1]).join(', ')}</p><ol>${d.s.map(x=>`<li>${x}</li>`).join('')}</ol></details>
+<div class="row"><button class="btn" data-next="${k}">다른 메뉴</button><button class="btn ${inShop?'on':'acc'}" data-shop="${d.id}">${inShop?'장보기에 담김':'장보기에 담기'}</button></div></article>`}).join('');
+}
+
+function renderFamily(){
+const items={};S.shop.forEach(id=>{const d=M.find(x=>x.id===id);if(d)d.i.forEach(([n,q])=>{(items[n]=items[n]||[]).push(d.n)})});
+const names=Object.keys(items);
+$('shop').innerHTML=names.length?names.map((n,i)=>`<li class="${S.got[n]?'done':''}"><input type="checkbox" id="g${i}" data-g="${esc(n)}"${S.got[n]?' checked':''}><span><label for="g${i}">${esc(n)}</label></span><small>${items[n].map(esc).join(', ')}</small></li>`).join(''):'<li><span class="note">아직 담은 메뉴가 없습니다. 오늘 메뉴에서 ‘장보기에 담기’를 누르세요.</span></li>';
+$('cookList').innerHTML=S.shop.map(id=>{const d=M.find(x=>x.id===id);return d?`<div class="card"><h3 style="font-size:22px">${d.n}</h3><ol>${d.s.map(x=>`<li>${x}</li>`).join('')}</ol><p class="note" style="margin:0">${d.w}</p></div>`:''}).join('');
+}
+
+const AMT=['안 드심','¼','½','¾','다 드심'];
+function rec(k){return S.log[k]||(S.log[k]={})}
+function dayAvg(k){const r=S.log[k];if(!r)return null;const v=['아','점','저'].map(s=>r[s]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+
+function renderLog(){
+const k=today(),r=rec(k);
+$('logdate').textContent='오늘 '+k.replace(/-/g,'.')+' · 끼니마다 드신 양을 누르세요.';
+$('eat').innerHTML=SLOT.slice(0,3).map(([s,l])=>`<div class="r"><b>${l}</b><div class="seg" role="group" aria-label="${l} 먹은 양">${AMT.map((a,i)=>`<button data-eat="${s}" data-v="${i}" aria-pressed="${r[s]===i}">${a}</button>`).join('')}</div></div>`).join('');
+$('wt').value=r.wt??'';$('water').value=r.water??'';
+let rows='';for(let o=6;o>=0;o--){const dk=dayKey(o),a=dayAvg(dk);const p=a==null?0:a/4*100;
+rows+=`<div class="b"><span>${o?dk.slice(5).replace('-','.'):'오늘'}</span><span class="t"><i class="${a!=null&&a<2?'low':''}" style="width:${p}%"></i></span><span>${a==null?'-':Math.round(p)+'%'}</span></div>`}
+$('bars').innerHTML=rows;
+const why=alertWhy();
+$('logAlert').innerHTML=why.length?`<div class="call"><h3>상담을 권해 드려요</h3><p style="margin:4px 0">${why.join('<br>')}</p><a class="btn" href="#ask" style="display:inline-block;background:#fff;color:#3b2418;border-color:#fff;text-decoration:none;margin-top:6px">상담 연결 보기</a></div>`:'';
+}
+
+function alertWhy(){
+const w=[];const a0=dayAvg(dayKey(0)),a1=dayAvg(dayKey(1)),a2=dayAvg(dayKey(2));
+if((a0!=null&&a1!=null&&a0<2&&a1<2)||(a1!=null&&a2!=null&&a1<2&&a2<2))w.push('이틀 연속 끼니마다 절반도 못 드셨습니다.');
+const ws=[];for(let o=0;o<7;o++){const r=S.log[dayKey(o)];if(r&&r.wt)ws.push(+r.wt)}
+if(ws.length>=2){const now=ws[0],mx=Math.max(...ws);if(mx-now>=2||(mx-now)/mx>=0.03)w.push('일주일 사이 체중이 '+(mx-now).toFixed(1)+'kg 줄었습니다.')}
+return w}
+
+function renderAsk(){
+const why=alertWhy();
+$('askReason').innerHTML=why.length?`<div class="card"><b>지금 상담을 권하는 이유</b><p style="margin:4px 0">${why.join('<br>')}</p></div>`:'';
+const L=[];L.push('[한 숟갈 식사 기록 요약]');
+const st=STAGE.find(s=>s[0]===S.stage);L.push('치료 단계: '+(st?st[1]:''));
+L.push('오늘 상태: '+(S.sym.length?S.sym.map(k=>SYM.find(s=>s[0]===k)[1]).join(', '):'특별히 없음'));
+for(let o=2;o>=0;o--){const dk=dayKey(o),r=S.log[dk];if(!r)continue;const p=['아','점','저'].map((s,i)=>['아침','점심','저녁'][i]+' '+(r[s]==null?'-':AMT[r[s]])).join(', ');L.push(dk.slice(5).replace('-','.')+': '+p+(r.wt?', 체중 '+r.wt+'kg':'')+(r.water?', 물 '+r.water+'컵':''))}
+if(why.length)L.push('알림: '+why.join(' '));
+$('summary').textContent=L.join('\n');
+$('copySum').disabled=!$('consent').checked;
+}
+
+function route(){const v=(location.hash||'#today').slice(1);const ok=['today','family','log','ask'].includes(v)?v:'today';
+document.querySelectorAll('.view').forEach(e=>e.classList.toggle('show',e.id==='v-'+ok));
+document.querySelectorAll('nav.tabs a').forEach(a=>a.dataset.v===ok?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+({today:renderToday,family:renderFamily,log:renderLog,ask:renderAsk})[ok]();window.scrollTo(0,0)}
+
+function tog(arr,k){const i=S[arr].indexOf(k);i<0?S[arr].push(k):S[arr].splice(i,1)}
+
+document.addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;
+if(b.closest('#redflags')){tog('red',b.dataset.k);save();renderToday();if(S.red.length)$('alarm').scrollIntoView({block:'center'})}
+else if(b.closest('#symptoms')){tog('sym',b.dataset.k);S.rot={};save();renderToday()}
+else if(b.id==='lowwbc'){S.wbc=!S.wbc;save();renderToday()}
+else if(b.dataset.next){S.rot[b.dataset.next]=(S.rot[b.dataset.next]||0)+1;save();renderToday()}
+else if(b.dataset.shop){const id=b.dataset.shop;if(!S.shop.includes(id)){S.shop.push(id);toast('장보기에 담았습니다')}else{S.shop=S.shop.filter(x=>x!==id);toast('장보기에서 뺐습니다')}save();renderToday()}
+else if(b.dataset.eat){const r=rec(today()),v=+b.dataset.v;r[b.dataset.eat]=r[b.dataset.eat]===v?null:v;save();renderLog()}
+else if(b.id==='copyShop'){const items={};S.shop.forEach(id=>{const d=M.find(x=>x.id===id);d&&d.i.forEach(([n,q])=>{if(!S.got[n])items[n]=q})});
+const txt='[장보기] '+today().replace(/-/g,'.')+'\n'+Object.entries(items).map(([n,q])=>'- '+n+' ('+q+')').join('\n');
+navigator.clipboard.writeText(txt).then(()=>toast('복사했습니다. 카카오톡에 붙여 넣으세요')).catch(()=>toast('복사가 막혔습니다. 목록을 길게 눌러 복사하세요'))}
+else if(b.id==='clearShop'){S.shop=[];S.got={};save();renderFamily()}
+else if(b.id==='copySum'){navigator.clipboard.writeText($('summary').textContent).then(()=>toast('요약을 복사했습니다')).catch(()=>toast('복사가 막혔습니다. 글을 길게 눌러 복사하세요'))}
+else if(b.id==='wipe'){$('wipeAsk').innerHTML='<p style="margin:8px 0 4px">정말 모든 기록을 지울까요? 되돌릴 수 없습니다.</p><button class="btn pri" id="wipeYes">지우기</button> <button class="btn" id="wipeNo">그만두기</button>'}
+else if(b.id==='wipeYes'){S.log={};save();$('wipeAsk').innerHTML='';renderLog();toast('기록을 지웠습니다')}
+else if(b.id==='wipeNo'){$('wipeAsk').innerHTML=''}
+});
+document.addEventListener('change',e=>{
+const t=e.target;
+if(t.id==='stage'){S.stage=t.value;S.rot={};save();renderToday()}
+else if(t.dataset.g){S.got[t.dataset.g]=t.checked;save();renderFamily()}
+else if(t.id==='wt'||t.id==='water'){const r=rec(today());r[t.id]=t.value===''?null:+t.value;save();renderLog()}
+else if(t.id==='consent'){$('copySum').disabled=!t.checked}
+});
+addEventListener('hashchange',route);
+// 홈 화면 설치와 오프라인
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const IKEY='hansutgal-install-closed';
+let deferred=null;
+function showInstall(){
+if(standalone||localStorage.getItem(IKEY))return;
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+let how;
+if(deferred){how='<p>아래 <b>홈 화면에 설치</b>를 누르세요.</p>';$('installBtn').hidden=false}
+else if(ios)how='<ol><li>사파리 아래쪽 <b>공유 버튼</b>(네모에 위 화살표)을 누릅니다.</li><li><b>홈 화면에 추가</b>를 누릅니다.</li><li>오른쪽 위 <b>추가</b>를 누르면 끝입니다.</li></ol>';
+else how='<ol><li>크롬 오른쪽 위 <b>점 세 개(⋮)</b>를 누릅니다.</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누릅니다.</li></ol>';
+$('installHow').innerHTML=how;$('install').classList.add('show')}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;showInstall()});
+addEventListener('appinstalled',()=>{$('install').classList.remove('show');toast('홈 화면에 설치했습니다')});
+$('installBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();const r=await deferred.userChoice;deferred=null;$('installBtn').hidden=true;if(r.outcome==='accepted')$('install').classList.remove('show')});
+$('installClose').addEventListener('click',()=>{try{localStorage.setItem(IKEY,'1')}catch(e){}$('install').classList.remove('show')});
+showInstall();
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+window.claude?.hot?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.sym)S=Object.assign(S,d);route()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
