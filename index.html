@@ -132,7 +132,8 @@ details.tips summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:
 <div class="view" id="v-today">
 <section>
 <h2>지금 이런 게 있나요?</h2>
-<p class="note">하나라도 있으면 식사보다 먼저 연락하세요.</p>
+<p class="note" style="font-size:15px">하나라도 있으면 식사보다 먼저 연락하세요. 숨이 몹시 차거나 의식이 흐리면 망설이지 말고 119.</p>
+<div class="calls" style="margin:0 0 10px"><a class="btn red" href="tel:119">119 전화</a></div>
 <div class="chips" id="redflags"></div>
 <div id="alarm"></div>
 </section>
@@ -212,7 +213,8 @@ details.tips summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:
 <div id="askReason"></div>
 <div class="alarm">
 <h3>응급 증상은 이쪽이 먼저입니다</h3>
-<p>38℃ 이상 열, 하루 대부분 누워 지냄, 하루 종일 물도 못 넘김, 피가 섞인 구토·검은 변이 있으면 <b>치료받는 병원 → 응급실 → 119</b> 순서로 바로 연락하세요.</p>
+<p><b>숨이 몹시 차거나 의식이 흐리면 바로 119</b>에 전화하세요.</p>
+<p>38℃ 이상 열, 물도 거의 못 넘김, 피가 섞인 구토·검은 변, 하루 6번 넘는 설사, 하루 대부분 누워 지냄은 <b>치료받는 병원(치료팀)에 지금 바로</b> 연락하세요. 연결이 안 되거나 상태가 나빠지면 119입니다.</p>
 <div id="askCalls"></div>
 <label class="f" for="hosp">치료받는 병원 전화번호 (이 휴대폰에만 저장)</label>
 <input type="tel" id="hosp" inputmode="tel" autocomplete="off" placeholder="예: 02-1234-5678">
@@ -220,19 +222,23 @@ details.tips summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:
 </div>
 <div class="call">
 <h3>식사·회복 상담</h3>
-<p style="margin:4px 0">이틀 넘게 절반도 못 드셨거나, 체중이 계속 빠질 때 영양 상담과 회복 입원 상담을 받으실 수 있습니다.</p>
+<p style="margin:4px 0">이틀 넘게 절반도 못 드셨거나 체중이 계속 빠지면, 치료받는 병원(치료팀)에 영양 상담을 요청하세요.</p>
 <p class="note" style="color:#f3e2d8;margin:6px 0 0;font-size:15px">강남세종한방병원 상담 전화번호는 곧 이곳에 안내합니다.</p>
 </div>
 </section>
 <section>
 <h2>상담할 때 읽어 줄 요약</h2>
 <p class="note">최근 기록으로 만든 요약입니다. 이름·주민번호 같은 개인정보는 넣지 않았습니다.</p>
+<fieldset class="card" style="border:0;margin:8px 0"><legend style="font-weight:700;padding:0">요약에 넣을 것</legend>
+<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" class="inc" id="incSym" checked style="width:24px;height:24px"> 응급 증상·몸 상태·치료 단계</label>
+<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" class="inc" id="incEat" checked style="width:24px;height:24px"> 최근 3일 먹은 양</label>
+<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" class="inc" id="incWt" checked style="width:24px;height:24px"> 체중·물</label></fieldset>
 <pre class="sum" id="summary"></pre>
 <div style="margin:10px 0">
 <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px"><input type="checkbox" id="consent" style="width:24px;height:24px;flex:none;accent-color:var(--acc)"> <span>건강정보(먹은 양·체중·증상)를 상담에 쓰는 것에 동의합니다. 이 동의는 앱 이용과 별개이며, 동의하지 않아도 앱은 그대로 쓸 수 있습니다.</span></label>
 </div>
 <button class="btn pri" id="copySum" disabled aria-describedby="copyHint">요약 복사</button>
-<p class="note" id="copyHint" style="font-size:15px;margin:6px 0 0">위 동의에 체크하면 복사할 수 있습니다.</p>
+<p class="note" id="copyHint" style="font-size:15px;margin:6px 0 0">아래 동의에 체크하면 요약이 보이고 복사할 수 있습니다. 복사한 글은 휴대폰 클립보드에 남아 다른 앱에 붙여 넣을 수 있으니, 상담이 끝나면 다른 글을 복사해 덮어 두세요.</p>
 </section>
 </div>
 
@@ -256,7 +262,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dayKey=off=>{const d=new Date();d.setDate(d.getDate()-off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
-const RED=[['fever','38℃ 이상 열'],['bed','하루 대부분 누워 지냄'],['nowater','하루 종일 물도 못 넘김'],['blood','피 섞인 구토·검은 변'],['diar6','하루 6번 넘는 설사']];
+const RED=[['breath','숨이 몹시 차거나 의식이 흐림'],['fever','38℃ 이상 열'],['nowater','물도 거의 못 넘김'],['blood','피 섞인 구토·검은 변'],['diar6','하루 6번 넘는 설사'],['bed','하루 대부분 누워 지냄']];
+const RED119=['breath'];
 const SYM=[['nau','메스꺼움·구토'],['app','입맛이 없음'],['sore','입안이 헐었음'],['diar','설사'],['con','변비'],['taste','맛이 이상함(쓴맛·쇠맛)'],['swal','삼키기 힘듦'],['tired','너무 지쳐서 요리 못 함']];
 const STAGE=[['chemo','항암 주사 맞은 뒤 1주'],['rest','항암 쉬는 주'],['radio','방사선 치료 중'],['op','수술 뒤 회복 중'],['after','치료 끝나고 회복기']];
 const TIPS={
@@ -273,10 +280,10 @@ tired:['요리할 힘이 없을 때','10분 안에 되는 메뉴만 골라 드�
 const M=[
 {id:'rice',n:'흰쌀죽',m:'아점저',t:30,g:'nau sore diar swal',x:'',i:[['쌀','1/2컵'],['물','5컵'],['소금','조금']],s:['쌀을 30분 불립니다.','물을 붓고 약한 불에서 저어 가며 25분 끓입니다.','미지근하게 식혀 소금 조금만.'],w:'냄새가 거의 없고 부드러워 속이 불편한 날의 기본입니다.',h:'한방 식사 원칙은 <b>따뜻하게·부드럽게·조금씩</b>입니다. 죽은 그 원칙에 가장 잘 맞는 음식입니다.'},
 {id:'pumpkin',n:'단호박죽',m:'아간',t:25,g:'app swal con sore',x:'diar',i:[['단호박','1/4통'],['찹쌀가루','2큰술'],['꿀','1작은술']],s:['단호박을 쪄서 껍질을 벗깁니다.','물 2컵과 함께 곱게 갈아 끓입니다.','찹쌀가루 물로 농도를 맞추고 미지근하게.'],w:'달고 부드러워 입맛 없을 때 넘기기 쉽습니다.'},
-{id:'abalone',n:'전복죽',m:'아점저',t:40,g:'app swal op',x:'',i:[['전복','2마리'],['쌀','1/2컵'],['참기름','1큰술']],s:['전복을 손질해 잘게 썹니다.','참기름에 전복과 불린 쌀을 볶습니다.','물 5컵을 붓고 완전히 익을 때까지 끓입니다.'],w:'단백질이 있어 수술 뒤 회복기에 좋은 죽입니다. 전복은 반드시 완전히 익힙니다.'},
+{id:'abalone',n:'전복죽',m:'아점저',t:40,g:'app swal op',x:'',i:[['전복','2마리'],['쌀','1/2컵'],['참기름','1큰술']],s:['전복을 손질해 잘게 썹니다.','참기름에 전복과 불린 쌀을 볶습니다.','물 5컵을 붓고 완전히 익을 때까지 끓입니다.'],w:'단백질이 들어 있는 부드러운 죽입니다. 전복은 반드시 완전히 익힙니다.'},
 {id:'egg',n:'부드러운 계란찜',m:'아점저',t:15,g:'sore swal app tired taste',x:'',i:[['계란','2개'],['물','1/2컵'],['새우젓 국물','조금']],s:['계란을 풀어 물과 섞어 체에 거릅니다.','중탕으로 약불 12분, 노른자까지 완전히 익힙니다.','미지근하게 식혀 드립니다.'],w:'한 숟갈에 단백질이 많고 씹을 필요가 거의 없습니다.'},
 {id:'tofu',n:'연두부 들기름 간장',m:'아점저간',t:5,g:'sore swal tired taste app',x:'',i:[['연두부','1팩'],['간장','1작은술'],['들기름','1작은술']],s:['연두부를 데워 그릇에 담습니다.','간장과 들기름을 아주 조금 뿌립니다.'],w:'5분이면 되는 단백질 반찬입니다. 고기가 쓰게 느껴질 때 대신하기 좋습니다.'},
-{id:'mu',n:'맑은 무국',m:'점저',t:25,g:'nau app op',x:'',i:[['무','1/4개'],['다시마','1장'],['국간장','조금']],s:['다시마로 국물을 냅니다.','무를 얇게 썰어 투명해질 때까지 끓입니다.','간은 약하게, 식혀서.'],w:'기름이 없어 냄새가 순하고 속이 편합니다.',h:'무는 예부터 소화를 돕는 식재료로 밥상에 올려 왔습니다.'},
+{id:'mu',n:'맑은 무국',m:'점저',t:25,g:'nau app op',x:'',i:[['무','1/4개'],['다시마','1장'],['국간장','조금']],s:['다시마로 국물을 냅니다.','무를 얇게 썰어 투명해질 때까지 끓입니다.','간은 약하게, 식혀서.'],w:'기름이 없어 냄새가 순하고 속이 편합니다.',h:'무는 예부터 맑은 국에 흔히 써 온 재료입니다.'},
 {id:'nurungji',n:'누룽지탕',m:'아간',t:10,g:'nau tired diar',x:'',i:[['누룽지','1줌'],['물','3컵']],s:['물에 누룽지를 넣고 10분 끓입니다.','한 김 식혀 조금씩 드십니다.'],w:'구수하고 마른 맛이라 아침 메스꺼움에 먼저 드시기 좋습니다.'},
 {id:'ginger',n:'연한 생강차',m:'간',t:10,g:'nau',x:'sore',i:[['생강','엄지 한 마디'],['꿀','1작은술']],s:['생강을 얇게 저며 물 2컵에 10분 끓입니다.','연하게 우려 꿀을 조금.','따뜻하게 또는 식혀서 조금씩.'],w:'메스꺼울 때 흔히 쓰는 차입니다. 혈소판이 낮거나 혈액을 묽게 하는 약을 드시면 의료진에게 먼저 물어보세요.',h:'생강은 한방에서 속을 따뜻하게 하는 재료로 써 왔습니다.'},
 {id:'pear',n:'배숙 (찐 배)',m:'간',t:30,g:'sore swal app',x:'diar',i:[['배','1개'],['대추','3알'],['꿀','1작은술']],s:['배 윗부분을 잘라 속을 파냅니다.','대추와 꿀을 넣고 뚜껑을 덮어 25분 찝니다.','미지근하게 식혀 숟가락으로 떠 드십니다.'],w:'부드럽고 달아 입안이 헐었을 때도 넘기기 쉽습니다.',h:'배숙은 예부터 목이 칼칼할 때 집에서 쪄 먹던 음식입니다.'},
@@ -284,9 +291,9 @@ const M=[
 {id:'banana',n:'바나나 으깬 것',m:'간아',t:2,g:'diar sore swal tired',x:'',i:[['잘 익은 바나나','1개']],s:['껍질을 벗겨 포크로 으깹니다.'],w:'설사할 때 부드럽고 담백하게 드실 수 있는 과일입니다.'},
 {id:'potato',n:'감자 수프',m:'점저',t:25,g:'diar sore swal app',x:'',i:[['감자','2개'],['양파','1/4개'],['물','2컵']],s:['감자와 양파를 썰어 물에 푹 삶습니다.','곱게 갈아 소금 조금.','미지근하게.'],w:'담백하고 부드러워 설사나 입안 상처에 편합니다.'},
 {id:'chicken',n:'닭고기 채소죽',m:'점저',t:40,g:'app op after',x:'',i:[['닭가슴살','1쪽'],['쌀','1/2컵'],['당근','조금'],['애호박','조금']],s:['닭가슴살을 완전히 삶아 잘게 찢습니다.','닭 삶은 물에 불린 쌀과 다진 채소를 넣고 끓입니다.','쌀이 퍼지면 닭고기를 넣어 한소끔.'],w:'단백질과 채소를 한 그릇에. 회복기 기본 식사로 좋습니다.'},
-{id:'salmon',n:'유자 소스 흰살생선 구이',m:'점저',t:20,g:'taste app after',x:'sore',i:[['대구나 흰살생선','1토막'],['유자청','1큰술'],['간장','1작은술']],s:['생선을 속까지 완전히 굽습니다.','유자청과 간장을 섞어 살짝 바릅니다.'],w:'상큼한 맛이 쓴맛·쇠맛을 덜어 줍니다. 입안이 헐었으면 유자는 빼세요.'},
+{id:'salmon',n:'유자 소스 흰살생선 구이',m:'점저',t:20,g:'taste app after',x:'sore',i:[['대구나 흰살생선','1토막'],['유자청','1큰술'],['간장','1작은술']],s:['생선을 속까지 완전히 굽습니다.','유자청과 간장을 섞어 살짝 바릅니다.'],w:'상큼한 맛이라 쓴맛·쇠맛이 느껴질 때 드시기 편할 수 있습니다. 입안이 헐었으면 유자는 빼세요.'},
 {id:'seaweed',n:'소고기 미역국 (맑게)',m:'점저',t:35,g:'op after app',x:'taste',i:[['불린 미역','1줌'],['소고기 국거리','100g'],['국간장','조금']],s:['소고기를 참기름 조금에 볶습니다.','미역을 넣고 함께 볶다 물을 붓습니다.','20분 끓여 간은 약하게.'],w:'수술 뒤 회복기에 익숙한 국입니다. 고기에서 쇠맛이 나면 두부로 바꾸세요.'},
-{id:'sweetp',n:'찐 고구마',m:'간아',t:30,g:'con app',x:'diar',i:[['고구마','2개']],s:['껍질째 찜기에 30분 찝니다.','껍질을 벗겨 작게 잘라 드십니다.'],w:'섬유가 있어 변비에 도움이 되는 간식입니다. 물과 함께 드세요.'},
+{id:'sweetp',n:'찐 고구마',m:'간아',t:30,g:'con app',x:'diar',i:[['고구마','2개']],s:['껍질째 찜기에 30분 찝니다.','껍질을 벗겨 작게 잘라 드십니다.'],w:'섬유가 들어 있는 간식입니다. 물과 함께 드세요.'},
 {id:'oat',n:'오트밀 사과죽',m:'아',t:10,g:'con app tired',x:'diar',i:[['오트밀','1/2컵'],['우유나 두유','1컵'],['사과','1/4개']],s:['오트밀과 우유를 냄비에 넣고 5분 끓입니다.','사과를 잘게 썰어 넣고 2분 더.'],w:'10분 아침 식사. 섬유가 있어 변비일 때 좋습니다.'},
 {id:'veg',n:'부드럽게 익힌 나물 세 가지',m:'점저',t:20,g:'con after',x:'diar sore',i:[['시금치','1줌'],['애호박','1/2개'],['콩나물','1줌']],s:['채소를 각각 충분히 데치거나 볶아 부드럽게 익힙니다.','참기름·소금 조금으로 무칩니다.'],w:'생채소 대신 익힌 채소로 섬유를 챙깁니다.'},
 {id:'sorbet',n:'얼린 배·수박 셔벗',m:'간',t:5,g:'nau sore app',x:'diar',i:[['배나 수박','한 그릇'],['얼음틀','1개']],s:['과일을 갈아 얼음틀에 얼립니다.','한 조각씩 입에 물고 녹여 드십니다.'],w:'차가워서 냄새가 없고 입안을 시원하게 합니다.'},
@@ -302,14 +309,16 @@ try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S
 // 응급 증상과 오늘 몸 상태는 그날만 유효: 날짜가 바뀌면 비운다
 function freshDay(){if(S.day!==today()){S.red=[];S.sym=[];S.rot={};S.day=today();save&&save()}}
 const telHref=v=>'tel:'+String(v).replace(/[^0-9+]/g,'');
-function callBtns(){return `<div class="calls">${S.hosp?`<a class="btn red" href="${telHref(S.hosp)}">치료 병원 전화</a>`:''}<a class="btn red" href="tel:119">119 전화</a></div>`+(S.hosp?'':'<p class="note" style="font-size:15px;margin:6px 0 0">치료 병원 번호는 ‘상담’ 탭에 저장해 두면 여기서 바로 걸 수 있습니다.</p>')}
+const telOk=v=>{const d=String(v||'').replace(/[^0-9]/g,'');return d.length>=8&&d.length<=12};
+function callBtns(){return `<div class="calls">${telOk(S.hosp)?`<a class="btn red" href="${telHref(S.hosp)}">치료 병원 전화</a>`:''}<a class="btn red" href="tel:119">119 전화</a></div>`+(telOk(S.hosp)?'':'<p class="note" style="font-size:15px;margin:6px 0 0">치료 병원 번호는 ‘상담’ 탭에 저장해 두면 여기서 바로 걸 수 있습니다.</p>')}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1800)};
 
 function chips(el,list,arr,cls){$(el).innerHTML=list.map(([k,l])=>`<button class="chip ${cls||''}" data-k="${k}" aria-pressed="${S[arr].includes(k)}">${l}</button>`).join('')}
 
 function score(d){
-if(d.id==='shake'&&!S.sym.some(k=>['app','swal','tired'].includes(k)))return -99;
+if(d.id==='shake'&&!S.sym.some(k=>['app','tired'].includes(k)))return -99;
+if(S.wbc&&d.id==='yam')return -99;
 const g=d.g.split(' '),x=d.x.split(' ').filter(Boolean);let s=0;
 for(const k of S.sym){if(g.includes(k))s+=3;if(x.includes(k))s-=20}
 if(g.includes(S.stage))s+=2;
@@ -326,10 +335,14 @@ function renderToday(){
 chips('redflags',RED,'red','warn');chips('symptoms',SYM,'sym');
 $('stage').innerHTML=STAGE.map(([k,l])=>`<option value="${k}"${S.stage===k?' selected':''}>${l}</option>`).join('');
 $('lowwbc').setAttribute('aria-pressed',S.wbc);
-$('alarm').innerHTML=S.red.length?`<div class="alarm" role="alert"><h3>식사보다 연락이 먼저입니다</h3><p><b>${S.red.map(k=>RED.find(r=>r[0]===k)[1]).join(', ')}</b></p><p>치료받는 병원에 먼저 전화하세요. 연결이 안 되면 가까운 응급실로 가거나 <b>119</b>에 전화하세요.</p>${callBtns()}</div>`:'';
+const now119=S.red.some(k=>RED119.includes(k));
+$('alarm').innerHTML=S.red.length?`<div class="alarm" role="alert"><h3>${now119?'지금 바로 119에 전화하세요':'식사보다 연락이 먼저입니다'}</h3><p><b>${S.red.map(k=>RED.find(r=>r[0]===k)[1]).join(', ')}</b></p><p>${now119?'숨이 몹시 차거나 의식이 흐린 것은 기다리면 안 되는 증상입니다. 119에 먼저 전화하고, 치료받는 병원에도 알리세요.':'항암 치료 중에는 이런 증상이 빨리 나빠질 수 있습니다. <b>치료받는 병원(치료팀)에 지금 바로</b> 연락하세요. 연결이 안 되거나 숨이 차고 의식이 흐려지는 등 상태가 나빠지면 <b>119</b>에 전화하세요.'}</p>${callBtns()}</div>`:'';
 let tips=S.sym.length?`<details class="tips"><summary>오늘 상태에 맞는 먹는 요령 보기 (${Math.min(S.sym.length,3)})</summary>${S.sym.slice(0,3).map(k=>{const t=TIPS[k];return `<b>${t[0]}</b><ul>${t.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul>`}).join('')}</details>`:'';
 if(S.wbc)tips+=`<div class="tips"><b>백혈구가 낮을 때 음식 안전</b><ul><li>회·생굴·육회, 덜 익은 계란, 씻지 않은 생채소와 생과일 껍질은 피하세요.</li><li>모든 고기·생선·계란은 속까지 완전히 익혀서.</li><li>남은 음식은 바로 냉장, 하루 안에 다시 데워 드세요.</li></ul></div>`;
 $('tips').innerHTML=tips;
+$('toMeals').hidden=!!S.red.length||S.sym.includes('swal');
+if(S.red.length){$('meals').innerHTML='<div class="card"><b>지금은 연락이 먼저입니다.</b><p style="margin:4px 0 0">치료팀과 통화한 뒤 위의 응급 증상 선택을 풀면 메뉴가 다시 보입니다.</p></div>';return}
+if(S.sym.includes('swal')){$('meals').innerHTML='<div class="card"><b>삼키기 힘들 때는 자동 추천을 하지 않습니다.</b><ul style="margin:6px 0 0;padding-inline-start:20px"><li>치료팀(의사·언어치료사·영양사)이 정해 준 음식 형태와 묽기를 먼저 따르세요.</li><li>정해진 것이 없다면 드시기 전에 치료받는 병원에 물어보세요.</li><li>사레가 자주 들거나 기침·열이 나면 바로 치료팀에 알리세요.</li></ul></div>';return}
 const used=new Set();$('meals').innerHTML=SLOT.map(([k,l])=>{const d=pick(k,used);if(!d)return'';used.add(d.id);const inShop=S.shop.includes(d.id);
 return `<article class="meal"><div class="top"><span class="slot">${l}</span><span class="tag">${d.t<=10?d.t+'분':'약 '+d.t+'분'}</span></div>
 <h3>${d.n}</h3><p class="why">${d.w}</p>${d.h?`<p class="han"><b>한방 식사</b> · ${d.h}</p>`:''}
@@ -347,6 +360,8 @@ $('cookList').innerHTML=S.shop.map(id=>{const d=M.find(x=>x.id===id);return d?`<
 const AMT=['안 드심','¼','½','¾','다 드심'];
 function rec(k){return S.log[k]||(S.log[k]={})}
 function dayAvg(k){const r=S.log[k];if(!r)return null;const v=['아','점','저'].map(s=>r[s]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+function dayN(k){const r=S.log[k];return r?['아','점','저'].filter(s=>r[s]!=null).length:0}
+const lowDay=k=>{const a=dayAvg(k);return a!=null&&a<2&&dayN(k)>=2};
 
 function renderLog(){
 const k=today(),r=rec(k);
@@ -354,7 +369,7 @@ $('logdate').textContent='오늘 '+k.replace(/-/g,'.')+' · 끼니마다 드신 
 $('eat').innerHTML=SLOT.slice(0,3).map(([s,l])=>`<div class="r"><b>${l}</b><div class="seg" role="group" aria-label="${l} 먹은 양">${AMT.map((a,i)=>`<button data-eat="${s}" data-v="${i}" aria-pressed="${r[s]===i}">${a}</button>`).join('')}</div></div>`).join('');
 $('wt').value=r.wt??'';$('water').value=r.water??'';
 let rows='';for(let o=6;o>=0;o--){const dk=dayKey(o),a=dayAvg(dk);const p=a==null?0:a/4*100;
-rows+=`<div class="b"><span>${o?dk.slice(5).replace('-','.'):'오늘'}</span><span class="t"><i class="${a!=null&&a<2?'low':''}" style="width:${p}%"></i></span><span>${a==null?'-':Math.round(p)+'%'}</span></div>`}
+rows+=`<div class="b"><span>${o?dk.slice(5).replace('-','.'):'오늘'}</span><span class="t"><i class="${a!=null&&a<2?'low':''}" style="width:${p}%"></i></span><span>${a==null?'-':Math.round(p)+'%'}</span></div>${a!=null&&dayN(dk)<3?`<div class="note" style="margin:-4px 0 2px 4.6em">${dayN(dk)}/3끼 기록 기준</div>`:''}`}
 $('bars').innerHTML=rows;
 const why=alertWhy();
 $('logAlert').innerHTML=why.length?`<div class="call"><h3>상담을 권해 드려요</h3><p style="margin:4px 0">${why.join('<br>')}</p><a class="btn" href="#ask" style="display:inline-block;background:#fff;color:#3b2418;border-color:#fff;text-decoration:none;margin-top:6px">상담 연결 보기</a></div>`:'';
@@ -362,7 +377,7 @@ $('logAlert').innerHTML=why.length?`<div class="call"><h3>상담을 권해 드�
 
 function alertWhy(){
 const w=[];const a0=dayAvg(dayKey(0)),a1=dayAvg(dayKey(1)),a2=dayAvg(dayKey(2));
-if((a0!=null&&a1!=null&&a0<2&&a1<2)||(a1!=null&&a2!=null&&a1<2&&a2<2))w.push('이틀 연속 끼니마다 절반도 못 드셨습니다.');
+if((lowDay(dayKey(0))&&lowDay(dayKey(1)))||(lowDay(dayKey(1))&&lowDay(dayKey(2))))w.push('이틀 연속, 기록한 끼니 기준으로 평균 절반도 못 드셨습니다.');
 const ws=[];for(let o=0;o<7;o++){const r=S.log[dayKey(o)];if(r&&r.wt)ws.push(+r.wt)}
 if(ws.length>=2){const now=ws[0],mx=Math.max(...ws);if(mx-now>=2||(mx-now)/mx>=0.03)w.push('일주일 사이 체중이 '+(mx-now).toFixed(1)+'kg 줄었습니다.')}
 return w}
@@ -371,15 +386,17 @@ function renderAsk(){
 $('askCalls').innerHTML=callBtns();if(document.activeElement!==$('hosp'))$('hosp').value=S.hosp||'';
 const why=alertWhy();
 $('askReason').innerHTML=why.length?`<div class="card"><b>지금 상담을 권하는 이유</b><p style="margin:4px 0">${why.join('<br>')}</p></div>`:'';
+const inc={sym:$('incSym').checked,eat:$('incEat').checked,wt:$('incWt').checked};
 const L=[];L.push('[한 숟갈 식사 기록 요약]');
-const st=STAGE.find(s=>s[0]===S.stage);L.push('치료 단계: '+(st?st[1]:''));
+if(inc.sym){const st=STAGE.find(s=>s[0]===S.stage);L.push('치료 단계: '+(st?st[1]:''));
 if(S.red.length)L.push('응급 증상: '+S.red.map(k=>RED.find(r=>r[0]===k)[1]).join(', '));
 if(S.wbc)L.push('백혈구 수치가 낮다고 들음');
-L.push('오늘 상태: '+(S.sym.length?S.sym.map(k=>SYM.find(s=>s[0]===k)[1]).join(', '):'특별히 없음'));
-for(let o=2;o>=0;o--){const dk=dayKey(o),r=S.log[dk];if(!r)continue;const p=['아','점','저'].map((s,i)=>['아침','점심','저녁'][i]+' '+(r[s]==null?'-':AMT[r[s]])).join(', ');L.push(dk.slice(5).replace('-','.')+': '+p+(r.wt?', 체중 '+r.wt+'kg':'')+(r.water?', 물 '+r.water+'컵':''))}
-if(why.length)L.push('알림: '+why.join(' '));
-$('summary').textContent=L.join('\n');
-$('copySum').disabled=!$('consent').checked;
+L.push('오늘 상태: '+(S.sym.length?S.sym.map(k=>SYM.find(s=>s[0]===k)[1]).join(', '):'특별히 없음'))}
+if(inc.eat||inc.wt)for(let o=2;o>=0;o--){const dk=dayKey(o),r=S.log[dk];if(!r)continue;const parts=[];if(inc.eat)parts.push(['아','점','저'].map((s,i)=>['아침','점심','저녁'][i]+' '+(r[s]==null?'-':AMT[r[s]])).join(', '));if(inc.wt){if(r.wt)parts.push('체중 '+r.wt+'kg');if(r.water)parts.push('물 '+r.water+'컵')}if(parts.length)L.push(dk.slice(5).replace('-','.')+': '+parts.join(', '))}
+if(inc.eat&&why.length)L.push('알림: '+why.join(' '));
+const ok=$('consent').checked;
+$('summary').textContent=ok?L.join('\n'):'동의에 체크하면 요약이 여기에 보입니다.';
+$('copySum').disabled=!ok||L.length<2;
 }
 
 function route(){freshDay();const v=(location.hash||'#today').slice(1);const ok=['today','family','log','ask'].includes(v)?v:'today';document.body.dataset.v=ok;
@@ -414,9 +431,9 @@ else if(t.dataset.g){S.got[t.dataset.g]=t.checked;save();renderFamily()}
 else if(t.id==='wt'||t.id==='water'){const lim=t.id==='wt'?[20,200,'체중은 20~200kg 사이로 적어 주세요. 예: 54.2']:[0,20,'물·음료는 0~20컵 사이로 적어 주세요.'];const v=t.value===''?null:+t.value;const msg=$(t.id+'Msg');
  if(v!=null&&(!isFinite(v)||v<lim[0]||v>lim[1])){t.setAttribute('aria-invalid','true');msg.textContent=lim[2];return}
  t.removeAttribute('aria-invalid');msg.textContent='';const r=rec(today());r[t.id]=v;save();renderLog()}
-else if(t.id==='hosp'){const v=t.value.trim();if(v&&!/^[0-9+\-() ]{7,20}$/.test(v)){t.setAttribute('aria-invalid','true');$('hospMsg').textContent='숫자와 - 만 써 주세요. 예: 02-1234-5678';return}
+else if(t.id==='hosp'){const v=t.value.trim();if(v&&(!/^[0-9+\-() ]+$/.test(v)||!telOk(v))){t.setAttribute('aria-invalid','true');$('hospMsg').textContent='전화번호를 숫자 8~12자리로 써 주세요. 예: 02-1234-5678';return}
  t.removeAttribute('aria-invalid');$('hospMsg').textContent='';S.hosp=v;save();renderAsk();toast(v?'병원 번호를 저장했습니다':'병원 번호를 지웠습니다')}
-else if(t.id==='consent'){$('copySum').disabled=!t.checked}
+else if(t.id==='consent'||t.classList.contains('inc')){renderAsk()}
 });
 addEventListener('hashchange',route);
 // 홈 화면 설치와 오프라인
