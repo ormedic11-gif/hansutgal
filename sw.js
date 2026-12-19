@@ -1,5 +1,5 @@
 // 한 숟갈 오프라인 일꾼: 앱 파일은 미리 담아 두고, 글꼴은 처음 받을 때 담아 둔다.
-const VER = 'hansutgal-2026-12-19e';
+const VER = 'hansutgal-2026-12-19f';
 const APP = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-48.png'];
 
 self.addEventListener('install', e => {
